@@ -8,17 +8,17 @@ The source code for all projects that compose Mconf can be found at https://gith
 
 Bugs and tasks are managed in [our redmine server](http://dev.mconf.org/redmine).
 
-* For *feedbacks, suggestions and troubleshooting* (or anything else you need), [MconfFAQ see our FAQ] or contact us at our mailing list: `mconf-dev@googlegroups.com`
-* Found a *bug* or want to suggest a new feature? Got to [http://dev.mconf.org/redmine](our redmine server) and add a new issue.
-* Want to *collaborate*? Fork [https://github.com/mconf](some of our repositories at github) and send a pull request!
+* For *feedbacks, suggestions and troubleshooting* (or anything else you need), see our FAQ ([[MconfFAQ]]) or contact us at our mailing list: `mconf-dev@googlegroups.com`
+* Found a *bug* or want to suggest a new feature? Go to [our redmine server](http://dev.mconf.org/redmine) and add a new issue.
+* Want to *collaborate*? Fork [some of our repositories at GitHub](https://github.com/mconf) and send a pull request!
 
-Mconf is built on top of the open source system [http://www.bigbluebutton.org](BigBlueButton).
+Mconf is built on top of the open source system [BigBlueButton](http://www.bigbluebutton.org).
 
 ## Contributors
 
 Mconf is being developed at the Federal University of Rio Grande do Sul (UFRGS), in Porto Alegre, Brazil. Currently everyone involved in the project is a member of the [PRAV](http://www.inf.ufrgs.br/prav/) research group. The project is funded by [RNP](http://www.rnp.br/).
 
-Check our team to see who's currently working on the project: http://mconf.org/m/about/team (or you can also see it on [our github page](https://github.com/mconf).
+Check our team to see who's currently working on the project: http://mconf.org/m/about/team (or you can also see it on [our GitHub page](https://github.com/mconf)).
 
 
 ## Mconf Webconference Network
@@ -30,5 +30,5 @@ Interested in the global webconference network? See this page for more informati
 * [[Mconf-Mobile]]: Mconf-Mobile is an Android implementation of a webconference client.
 * [[Mconf-Web]]: Mconf-Web is the social network that provides access to webconferences..
 * [[Mconf-Live]]: Here you can learn more about Mconf-Live, Mconf's webconference application.
-* [[Scalable Infrastructure]]: Documentation about the solution created to scale Mconf (includes the monitoring server and the load balancer). Is also the documentation of how the [http://mconf.org/m/about/network](Mconf Network) works today.
-* [[Mconf Global Network]]: More information about the [http://mconf.org/m/about/network](Mconf Network) and how to join it.
+* [[Scalable Infrastructure]]: Documentation about the solution created to scale Mconf (includes the monitoring server and the load balancer). Is also the documentation of how the [Mconf Network](http://mconf.org/m/about/network) works today.
+* [[Mconf Global Network]]: More information about the [Mconf Network](http://mconf.org/m/about/network) and how to join it.
