@@ -18,7 +18,7 @@ Mconf is built on top of the open source system [BigBlueButton](http://www.bigbl
 
 Mconf is being developed at the Federal University of Rio Grande do Sul (UFRGS), in Porto Alegre, Brazil. Currently everyone involved in the project is a member of the [PRAV](http://www.inf.ufrgs.br/prav/) research group. The project is funded mainly by [RNP](http://www.rnp.br/).
 
-Check our [**team page**](http://mconf.org/m/about/team) to see who's currently working on the project (you can also see it on [our GitHub organization](https://github.com/mconf)).
+Check our [team page](http://mconf.org/m/about/team) to see who's currently working on the project (you can also see it on [our GitHub organization](https://github.com/mconf)).
 
 
 ## Mconf Webconference Network
