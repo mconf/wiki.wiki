@@ -8,7 +8,7 @@ The source code for all projects that compose Mconf can be found at [our **GitHu
 
 Bugs and tasks are managed in [our **Redmine** server](http://dev.mconf.org/redmine).
 
-* For feedbacks, suggestions and troubleshooting (or anything else you need), see our FAQ ([[MconfFAQ]]) or contact us at our developer's mailing list: `mconf-dev@googlegroups.com`
+* For feedbacks, suggestions and troubleshooting (or anything else you need), see our FAQ ([[FAQ]]) or contact us at our developer's mailing list: `mconf-dev@googlegroups.com`
 * Found a bug or want to suggest a new feature? Go to [our Redmine server](http://dev.mconf.org/redmine) and add a new issue.
 * Want to collaborate? Fork [some of our repositories at GitHub](https://github.com/mconf) and send a pull request!
 
@@ -30,5 +30,13 @@ Interested in the global webconference network? See this page for more informati
 * [[Mconf-Mobile]]: Mconf-Mobile is an Android implementation of a webconference client.
 * [[Mconf-Web]]: Mconf-Web is the social network that provides access to webconferences..
 * [[Mconf-Live]]: Here you can learn more about Mconf-Live, Mconf's webconference application.
-* [[Scalable Infrastructure]]: Documentation about the solution created to scale Mconf (includes the monitoring server and the load balancer). Is also the documentation of how the [Mconf Network](http://mconf.org/m/about/network) works today.
-* [[Mconf Global Network]]: More information about the [Mconf Network](http://mconf.org/m/about/network) and how to join it.
+* [[Scalable Infrastructure|Mconf-Scalability]]: Documentation about the solution created to scale Mconf (includes the monitoring server and the load balancer). Is also the documentation of how the [Mconf Network](http://mconf.org/m/about/network) works today.
+* [[Mconf Global Network|Mconf-Network]]: More information about the [Mconf Network](http://mconf.org/m/about/network) and how to join it.
+
+
+## For editors of this wiki
+
+Useful links:
+
+* Markdown cheatsheet: https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet
+* Gollum syntax (the lib GitHub uses for wikis): https://github.com/gollum/gollum/wiki
