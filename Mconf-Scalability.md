@@ -1,5 +1,3 @@
-# Scaling Mconf
-
 This document contains a documentation of the infrastructure used for scaling Mconf. It is also a documentation of how the Mconf Network (see more about it at http://mconf.org/m/about/network) works today.
 
 # Methodology
