@@ -1,0 +1,57 @@
+# Mconf-Live
+
+Mconf-Live is an open source webconference system based on [BigBlueButton](http://bigbluebutton.org). It is part of the Mconf project, which includes a web portal with social network characteristcs, a mobile client and a Global Webconference Network with load balancing, real-time monitoring and usage reports.
+
+Since the Mconf Network (you can read more about it [here](http://mconf.org/m/about/network)) is currently the focus of our project, we only provide instructions for installing Mconf-Live instances *that will be integrated in the network*. We currently don't provide scripts and instructions for standalone installations, even though it is possible.
+
+To read how to install Mconf-Live and join the Global Network, see the [Mconf Global Network wiki page](MconfNetwork).
+
+## Changelog
+
+### mconf-live0.3.1 (May 17th 2013)
+
+* Upgraded the version of the desktop sharing applet from 0.8 to 0.8.1, which consumes much less network resources
+* Fixed the bug that was preventing users on Windows to listen the conference if they don't have a microphone connected
+
+### mconf-live0.3beta5 (April 13th 2013)
+* Fixed the bug that was preventing the deskshare window to close on participants
+* Fixed the bug that was preventing Android client users to join the voice conference properly on servers behind NAT
+* Fixed the race condition that was making possible to create more than one global audio stream on the server
+* Removed the FreeSWITCH sounds like "You are now muted" and "You are currently the only person in this conference"
+* Changed the interface of the Network Monitor that was annoying some users
+
+### mconf-live0.3beta1 to mconf-live0.3beta4
+* Source code: https://github.com/mconf/bigbluebutton/tree/mconf-live0.3
+* Based on BigBlueButton 0.8
+* New kind of participant that only receives audio and video but doesn't transmit anything until he wants to (details in [this blog post](http://mconf.org/m/posts/2013/01/11/mconf-live-0-3/))
+* Preliminary version of the network monitor, that indicates to the user how much bandwidth the webconference is consuming and the latency between the user and the server
+* Moderadors and viewers have the ability to select the camera resolution they want to broadcast (only available for moderators on previous versions)
+* Ability to share more than one camera at the same time
+* Bug fixes
+
+### mconf-live0.2 (9th November 2012)
+* Source code: https://github.com/mconf/bigbluebutton/tree/mconf-live0.2
+* Based on BigBlueButton 0.8
+* Layout manager - users can set pre-defined window layouts independently, and moderators can lock the layout of everyone in the session
+* Guest role - moderators must allow or deny the presence of a given user that tries to join a session as guest
+* Fully automation of the installation and updates of the software and configurations using Chef (http://www.opscode.com/chef/)
+
+### bbb0.8-mconf0.1 (May 2012)
+* Source code: https://github.com/mconf/bigbluebutton/tree/mconf-bbb0.8
+* Based on BigBlueButton 0.8 Beta 2
+* Notes window, an area for text collaboration
+* Preliminary version of the layout manager - users can set pre-defined window layouts independently
+
+## Roadmap
+
+### mconf-live0.4 (?)
+
+* _To be defined..._
+
+
+## BigBlueButton
+
+BigBlueButton (BBB) is the base webconferencing system used by Mconf. It is developed in Java and Flash, and is one of the best open source webconferencing softwares (if not the best) today.
+
+* [BigBlueButton.org](http://www.bigbluebutton.org/)
+* [BigBlueButton at Google Code](http://code.google.com/p/bigbluebutton/)
