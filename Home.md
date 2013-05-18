@@ -1,4 +1,4 @@
-# Mconf
+## Mconf
 
 Mconf is a project that aims to create a complete and easy to use webconference system, with focus on the interaction with mobile devices and social networks.
 
