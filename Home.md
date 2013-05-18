@@ -2,23 +2,23 @@
 
 Mconf is a project that aims to create a complete and easy to use webconference system, with focus on the interaction with mobile devices and social networks.
 
-This wiki contains the technical documentation of Mconf. To learn more about the project, we recommend that you first read the content in our page: http://mconf.org
+This wiki contains the **technical documentation** of Mconf. To learn more about the project, we recommend that you first read the content in our page: http://mconf.org
 
-The source code for all projects that compose Mconf can be found at https://github.com/mconf/
+The source code for all projects that compose Mconf can be found at [our **GitHub** page](https://github.com/mconf/).
 
-Bugs and tasks are managed in [our redmine server](http://dev.mconf.org/redmine).
+Bugs and tasks are managed in [our **Redmine** server](http://dev.mconf.org/redmine).
 
-* For *feedbacks, suggestions and troubleshooting* (or anything else you need), see our FAQ ([[MconfFAQ]]) or contact us at our mailing list: `mconf-dev@googlegroups.com`
-* Found a *bug* or want to suggest a new feature? Go to [our redmine server](http://dev.mconf.org/redmine) and add a new issue.
-* Want to *collaborate*? Fork [some of our repositories at GitHub](https://github.com/mconf) and send a pull request!
+* For feedbacks, suggestions and troubleshooting (or anything else you need), see our FAQ ([[MconfFAQ]]) or contact us at our developer's mailing list: `mconf-dev@googlegroups.com`
+* Found a bug or want to suggest a new feature? Go to [our Redmine server](http://dev.mconf.org/redmine) and add a new issue.
+* Want to collaborate? Fork [some of our repositories at GitHub](https://github.com/mconf) and send a pull request!
 
 Mconf is built on top of the open source system [BigBlueButton](http://www.bigbluebutton.org).
 
 ## Contributors
 
-Mconf is being developed at the Federal University of Rio Grande do Sul (UFRGS), in Porto Alegre, Brazil. Currently everyone involved in the project is a member of the [PRAV](http://www.inf.ufrgs.br/prav/) research group. The project is funded by [RNP](http://www.rnp.br/).
+Mconf is being developed at the Federal University of Rio Grande do Sul (UFRGS), in Porto Alegre, Brazil. Currently everyone involved in the project is a member of the [PRAV](http://www.inf.ufrgs.br/prav/) research group. The project is funded mainly by [RNP](http://www.rnp.br/).
 
-Check our team to see who's currently working on the project: http://mconf.org/m/about/team (or you can also see it on [our GitHub page](https://github.com/mconf)).
+Check our [**team page**](http://mconf.org/m/about/team) to see who's currently working on the project (you can also see it on [our GitHub organization](https://github.com/mconf)).
 
 
 ## Mconf Webconference Network
