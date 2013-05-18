@@ -1,5 +1,3 @@
-# Mconf Global Webconference Network
-
 This page contains the **technical documentation** about the Mconf Global Network.
 
 # Basics
