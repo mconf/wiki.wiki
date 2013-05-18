@@ -9,7 +9,7 @@
       * [[Capturing, encoding and publishing|Mconf-Mobile-Video-Publish]]
       * [[Receiving, decoding and rendering|Mconf-Mobile-Video-Receive]]
   * [[Testing|Mconf-Mobile-Testing]]
-* [[Mconf-Web|Mconf-Web]]
+* [Mconf-Web](https://github.com/mconf/mconf-web/wiki) _(go to subproject wiki)_
 * [[Scalable Infrastructure|Mconf-Scalability]]
   * [[Load Balancer API|Mconf-LB-API]]
 * [[Mconf Global Network|Mconf-Network]]
