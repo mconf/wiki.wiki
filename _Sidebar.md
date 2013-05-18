@@ -1,6 +1,6 @@
 * [[Home]]
-* [[Mconf-Live|MconfLive]]
-  * [[API Changes|MconfLiveApiChanges]]
+* [[Mconf-Live]]
+  * [[API Changes|Mconf-Live-Api-Changes]]
 * [[Mconf-Mobile|MconfMobile]]
   * [[Crash report|MconfMobileCrashReport]]
   * [[Video-Integration|MconfMobileVideoIntegration]]
