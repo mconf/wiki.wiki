@@ -23,12 +23,12 @@
   * Index: quick links to several guides
      * [[Configuring the website|Mconf-Web-Configuring]]
      * For deployment
-        * [[Use SSL/HTTPS|Mconf-Web-SSL]]
-        * [[Integrate with Shibboleth|Mconf-Web-Shibboleth]]
-        * [[Guide to install Passenger|Mconf-Web-Deployment-Install-Passenger]]
-        * [[Guide to install God|Mconf-Web-Deployment-Install-God]]
-        * [[Guide to install Whenever|Mconf-Web-Deployment-Guide-Whenever]]
-        * [[Guide to configure logrotate|Mconf-Web-Deployment-Install-Logrotate]]
+         * [[Use SSL/HTTPS|Mconf-Web-SSL]]
+         * [[Integrate with Shibboleth|Mconf-Web-Shibboleth]]
+         * [[Guide to install Passenger|Mconf-Web-Deployment-Install-Passenger]]
+         * [[Guide to install God|Mconf-Web-Deployment-Install-God]]
+         * [[Guide to install Whenever|Mconf-Web-Deployment-Guide-Whenever]]
+         * [[Guide to configure logrotate|Mconf-Web-Deployment-Install-Logrotate]]
 * [[Scalable Infrastructure|Mconf-Scalability]]
   * [[Load Balancer API|Mconf-LB-API]]
 * [[Mconf Global Network|Mconf-Network]]
