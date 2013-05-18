@@ -1,6 +1,8 @@
 * [[Home]]
+
 * [[Mconf-Live|MconfLive]]
   * [[API Changes|MconfLiveApiChanges]]
+
 * [[Mconf-Mobile|MconfMobile]]
   * [[Crash report|MconfMobileCrashReport]]
   * [[Video-Integration|MconfMobileVideoIntegration]]
@@ -9,6 +11,7 @@
       * [[Capturing, encoding and publishing|MconfMobileVideoPublish]]
       * [[Receiving, decoding and rendering|MconfMobileVideoReceive]]
   * [[Testing]]
+
 * [[Mconf-Web|MconfWeb]]
   * [[Road Map and changelog|MconfWebRoadMap]]
   * [[Development|MconfWebDevelopment]]
@@ -29,7 +32,10 @@
       * [[Guide to install God|MconfWebDeploymentInstallGod]]
       * [[Guide to install Whenever|MconfWebDeploymentGuideWhenever]]
       * [[Guide to configure logrotate|MconfWebDeploymentInstallLogrotate]]
+
 * [[Scalable Infrastructure|MconfScalability]]
   * [[Load Balancer API|MconfLBAPI]]
+
 * [[Mconf Global Network|MconfNetwork]]
+
 * [[FAQ|MconfFAQ]]
