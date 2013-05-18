@@ -32,4 +32,4 @@
 * [[Scalable Infrastructure|Mconf-Scalability]]
   * [[Load Balancer API|Mconf-LB-API]]
 * [[Mconf Global Network|Mconf-Network]]
-* [[FAQ]]
+* [[Technical FAQ|FAQ]]
