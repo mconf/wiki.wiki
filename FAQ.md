@@ -6,11 +6,11 @@ Our goal with this page is to have a central place where people can easily find 
 
 At first you should try to understand how emails are sent in Mconf-Web:
 
-The `site` table has several columns that store the information about your SMTP account. You can configure them in the [[management page|Mconf-Web-Configuring]]. This email will be used to send all emails from within Mconf-Web. Currently only you can use an SMTP account, including Gmail accounts.
+The `site` table has several columns that store the information about your SMTP account. You can configure them in the [management page](https://github.com/mconf/mconf-web/wiki/Mconf-Web-Configuring-the-Website). This email will be used to send all emails from within Mconf-Web. Currently only you can use an SMTP account, including Gmail accounts.
 
 When an email needs to be sent, a "job" is stored in the database and an external process (a gem called `delayed_job`) will read the job and deliver the email. This process is monitored by another gem called `god`, that is also responsible for starting/stoping it. So you don't ever need to deal with `delayed_job` directly, only with `god`.
 
-To know how to use `god`, see [[this page|Mconf-Web-Deployment-Install-God]]. Once you have it installed, you can try to stop it, restart and check the log in case of errors:
+To know how to use `god`, see [this page](https://github.com/mconf/mconf-web/wiki/Mconf-Web-Deployment-Install-God). Once you have it installed, you can try to stop it, restart and check the log in case of errors:
 
 ```bash
 sudo /etc/init.d/god terminate
@@ -30,7 +30,7 @@ Also, sometimes `god` might start but `delayed_job` won't. You can see the `dela
 ~/mconf-web/current/log/god_delayed_job.1.log
 ```
 
-The directories where these files are located are defined in `delayed_job`'s config file. You can see this file [in our GitHub page](https://github.com/mconf/mconf-web/blob/master/config/god/delayed_job.god) and in your machine it should be at:
+The directories where these files are located are defined in `delayed_job`'s config file. You can see this file [on our GitHub page](https://github.com/mconf/mconf-web/blob/master/config/god/delayed_job.god) and in your machine it should be at:
 
 ```bash
 /etc/god/conf.d/delayed_job.god
@@ -53,7 +53,7 @@ cd /home/mconf/mconf-web/current
 /usr/bin/env RAILS_ENV=production bundle exec script/delayed_job start
 ```
 
-Also, make sure that your application's .rvmrc file is trusted ([more details here](https://rvm.io/workflow/rvmrc/)), otherwise delayed_job might not start:
+Also, make sure that your application's `.rvmrc` file is trusted ([more details here](https://rvm.io/workflow/rvmrc/)), otherwise delayed_job might not start:
 
 ```bash
 rvm rvmrc trust ~/mconf-web/current/.rvmrc
@@ -133,8 +133,7 @@ For instance, in case you're using the BigBlueButton VM you should change the "u
 
 It's also possible that you're typing the wrong password or that the ssh keys are wrong (in case you're using them).
 
-See more details at [[this page|Mconf-Web-Deployment-Manual#(2)_Deploy]]
-
+See more details at [this page](https://github.com/mconf/mconf-web/wiki/Mconf-Web-Deployment-with-Capistrano#detailed-information).
 
 
 
