@@ -6,7 +6,7 @@ You can read the basic description of the network at our page at: http://mconf.o
 
 # Architecture
 
-You can get details about how the network works in [[our wiki page that describes the scalable architecture of Mconf|MconfScalability]].
+You can get details about how the network works in [[our wiki page that describes the scalable architecture of Mconf|Mconf-Scalability]].
 
 # How to join the network
 
