@@ -27,8 +27,8 @@ Interested in the global webconference network? See this page for more informati
 
 ## Documentation of our subprojects
 
-* [[Mconf-Mobile]]: Mconf-Mobile is an Android implementation of a webconference client.
-* [[Mconf-Web]]: Mconf-Web is the social network that provides access to webconferences..
+* [Mconf-Mobile](https://github.com/mconf/mconf-mobile/wiki): Mconf-Mobile is an Android implementation of a webconference client.
+* [Mconf-Web](https://github.com/mconf/mconf-web/wiki): Mconf-Web is the social network that provides access to webconferences..
 * [[Mconf-Live]]: Here you can learn more about Mconf-Live, Mconf's webconference application.
 * [[Scalable Infrastructure|Mconf-Scalability]]: Documentation about the solution created to scale Mconf (includes the monitoring server and the load balancer). Is also the documentation of how the [Mconf Network](http://mconf.org/m/about/network) works today.
 * [[Mconf Global Network|Mconf-Network]]: More information about the [Mconf Network](http://mconf.org/m/about/network) and how to join it.
