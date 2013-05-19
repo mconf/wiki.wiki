@@ -1,4 +1,4 @@
-This page contains the **technical documentation** about the Mconf Global Network.
+This page contains the **technical documentation** about the Mconf Global Network and contains information on **how to join the network**.
 
 # Basics
 
