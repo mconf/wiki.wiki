@@ -1,14 +1,7 @@
 * [[Home]]
 * [[Mconf-Live]]
   * [[API Changes|Mconf-Live-Api-Changes]]
-* [[Mconf-Mobile|Mconf-Mobile]]
-  * [[Crash report|Mconf-Mobile-Crash-Report]]
-  * [[Video-Integration|Mconf-Mobile-Video-Integration]]
-    * [[Alternatives that didn't work|Mconf-Mobile-Video-Alternatives]]
-    * [[Implementation description|Mconf-Mobile-Video-Implementation]]
-      * [[Capturing, encoding and publishing|Mconf-Mobile-Video-Publish]]
-      * [[Receiving, decoding and rendering|Mconf-Mobile-Video-Receive]]
-  * [[Testing|Mconf-Mobile-Testing]]
+* [Mconf-Mobile](https://github.com/mconf/mconf-mobile/wiki) _(go to subproject wiki)_
 * [Mconf-Web](https://github.com/mconf/mconf-web/wiki) _(go to subproject wiki)_
 * [[Scalable Infrastructure|Mconf-Scalability]]
   * [[Load Balancer API|Mconf-LB-API]]
