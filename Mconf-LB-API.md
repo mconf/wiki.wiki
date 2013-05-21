@@ -1,6 +1,6 @@
 The load balancer implements [BigBlueButton's standard API](http://code.google.com/p/bigbluebutton/wiki/API), so that any application that integrates with Mconf-Live/BigBlueButton, can also be used with the load balancer. This includes [Mconf-Web](https://github.com/mconf/mconf-web/wiki) and the integrations listed in [BigBlueButton's website](http://www.bigbluebutton.org/open-source-integrations/).
 
-However, the Load Balancer's API currently has some very small differences from BigBlueButton's API and more could be added in the future. But it is extremely important that, even with these small differences, the existent front-end applications should not need to be adapted to use the Mconf infrastructure.
+However, the Load Balancer's API currently has some small differences from BigBlueButton's API and more could be added in the future. But it is extremely important that, even with these small differences, the existent front-end applications should not need to be adapted to use the Mconf infrastructure.
 
 The differences from the API of Mconf-Live/BigBlueButton are described below.
 
@@ -59,3 +59,9 @@ This response will be returned if any of the metadata keys in the table above ar
    <message>The URL you supplied has parameters that are not accepted.</message>
 </response>
 ```
+
+## Current limitations
+
+Not all of the features available in the API of BigBlueButton/Mconf-Live are available in the load balancer. See below the list of things that are not yet implemented in the load balancer:
+
+* `create` calls via HTTP POST. This is used to preupload slides when creating a meeting. This means that the preupload of slides is not yet supported. For more information see [this page](https://code.google.com/p/bigbluebutton/wiki/API#Preupload_Slides). 
