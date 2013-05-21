@@ -119,7 +119,7 @@ Parameters:
 
 | Change | Param Name | When Returned | Type | Description |
 |:------:|:----------:|:-------------:|:----:|:-----------:|
-| Added | `meta` | Optional | String | You can pass one or more metadata values to filter the recordings returned. The format of these parameters is the same as the metadata passed to the `create` call. For more information see https://code.google.com/p/bigbluebutton/wiki/API#Create_Meeting |
+| Added | `meta` | Optional | String | You can pass one or more metadata values to filter the recordings returned. The format of these parameters is the same as the metadata passed to the `create` call. For more information see [this page](https://code.google.com/p/bigbluebutton/wiki/API#Create_Meeting) |
 
 Example Requests:
 
