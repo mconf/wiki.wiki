@@ -89,18 +89,18 @@ See below more details about how the load balancer works.
 
 The API is the entry point for other applications to communicate with the load balancer and the web conference back-end. It can be used to create meetings, see the meetings that are running and get more information about these meetings.
 
-The load balancer implements *the same API* available in the web conference servers, but with a few changes. Mconf-Live has the same API implemented by BigBlueButton and includes a few changes to it. You can find the documentation about the API of BigBlueButton at [this page](http://code.google.com/p/bigbluebutton/wiki/API), and the changes made on it by Mconf-Live at [[this page|MconfLiveApiChanges]].
+The load balancer implements **the same API** available in the web conference servers, but with a few changes. Mconf-Live has the same API implemented by BigBlueButton and includes a few changes to it. You can find the documentation about the API of BigBlueButton at [this page](http://code.google.com/p/bigbluebutton/wiki/API), and the changes made on it by Mconf-Live at [[this page|Mconf-Live-Api-Changes]].
 
 Since the load balancer implements the same API, all applications that are already integrated with BigBlueButton or Mconf-Live **don't need to be changed** to work with the load balancer. This is one of the most important things in the load balancer, since it enables all the integrations that BigBlueButton already has (see [this page](http://www.bigbluebutton.org/open-source-integrations/)) to be used in this infrastructure.
 
 The few changes that were made in the Load Balancer's API should not break any integration that already works with Mconf-Live/BigBlueButton. These changes are documented [[in this page|Mconf-LB-API]].
 
-Moreover, the load balancer implements the mobile API, so [[Mconf-Mobile and BBB-Android|Mconf-Mobile]] can also connect to the load balancer. See more about this API in the [[Mconf-Mobile page|Mconf-Mobile]] or in the [source code at GitHub](https://github.com/bigbluebutton/bigbluebutton/blob/master/bbb-api-demo/src/main/webapp/mobile.jsp).
+Moreover, the load balancer implements the mobile API, so [Mconf-Mobile and BBB-Android](https://github.com/mconf/mconf-mobile) can also connect to the load balancer. See more about this API in the [Mconf-Mobile page](https://github.com/mconf/mconf-mobile/wiki) or in the [source code at GitHub](https://github.com/bigbluebutton/bigbluebutton/blob/master/bbb-api-demo/src/main/webapp/mobile.jsp).
 
 
-#### Multiple clients (salts)
+#### Multiple clients (salts or institutions)
 
-To access the API, the client applications need to known the salt of the load balancer, just as they would need to access Mconf-Live/BigBlueButton (see more at http://code.google.com/p/bigbluebutton/wiki/API#API_Security_Model).
+To access the API, the client applications need to known the salt of the load balancer, just as they would need to access Mconf-Live/BigBlueButton (see more about it [here](http://code.google.com/p/bigbluebutton/wiki/API#API_Security_Model)).
 
 To allow multiple applications (also called "clients") to access the same infrastructure, the load balancer is able to create multiple salts. Each application/client/institution has its own salt, and with this the load balancer is able to distinguish the client that is accessing it.
 
@@ -117,7 +117,7 @@ The algorithms are the logic behind the load balancing. There are several algori
 
 The algorithm current in use is:
 
-* *Order the servers by proximity to the client. If there is more than one server in a ~300km radius, select the one that has less CPU load in the moment. Won't consider servers that are not UP, that are not responding properly to the monitoring server, or that have a CPU load higher than ~70%. *
+* Order the servers by proximity to the client. If there is more than one server in a ~300km radius, select the one that has less CPU load in the moment. Won't consider servers that are not UP, that are not responding properly to the monitoring server, or that have a CPU load higher than ~70%.
 
 #### Dashboard
 
@@ -170,4 +170,4 @@ A list of technical tips for people using or about to use Mconf's solution for s
   * Mconf-Live's changes: [[here|Mconf-Live-Api-Changes]]
   * The Load Balancer's API: [[here|Mconf-LB-API]]
 * Set the HTTP header `x-forwarded-for` in your requests to the load balancer. The value of it should be the client's IP, so that the load balancer can properly select an adequate server for him. The load balancer needs this IP to define the location of the client, otherwise it will only know the location of the server that sent the request (your Moodle server, for instance). If you're using Mconf-Web you don't need to do anything, since it already sets this header by default.
-* When creating a meeting, use `meetingID` as an internal **random** identifier, and `name` as the proper human readable name of the meeting. Consider that the create can fail if a `meetingID` is duplicated, so check for the response and try again with another `meetingID` if needed.
+* When creating a meeting, use `meetingID` as a **random globally unique identifier (GUID)**, and `name` as the proper human readable name of the meeting. Consider that the create can fail if a `meetingID` is duplicated. You can read more about GUIDs [here](https://code.google.com/p/bigbluebutton/wiki/API#Create_Meeting), [here](http://en.wikipedia.org/wiki/Globally_unique_identifier) and [here](https://github.com/mconf/bigbluebutton_rails/wiki/How-Recordings-Work#matching-recordings-and-rooms).
