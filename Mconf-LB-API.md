@@ -6,7 +6,7 @@ The differences from the API of Mconf-Live/BigBlueButton are described below.
 
 ## Root path
 
-Accessing the root path of the API will return information about the server. In the load balancer some information was added to the response to include details about itself.
+What changed: Accessing the root path of the API will return information about the server. In the load balancer some information was added to the response to include details about itself.
 
 Response:
 
@@ -30,5 +30,32 @@ Example Response:
       <deploy>16</deploy> <!-- Added -->
       <revision>66c201586e9eecf233108cfb69ff771de3b21d6a</revision> <!-- Added -->
    </custom>
+</response>
+```
+
+## Create
+
+What changed: Some metadata keys are used internally by the load balancer, so they **cannot** be used by the integrations. If a `create` call has one of the reserved metadata keys, the load balancer will respond with an error.
+
+Restricted keys:
+
+| Key | Description |
+|:------:|:----------:|
+| `mconflb-guid` | A globally unique identifier used to identify the load balancer |
+| `mconflb-institution` | The institution (id) that created the meeting |
+| `mconflb-institution-name` | The institution (name) that created the meeting |
+| `mconflb-rec-server` | The recording server (id) where the recording will be stored |
+| `mconflb-rec-server-url` | The recording server (url) where the recording will be stored |
+| `mconflb-rec-server-key` | The recording server (public key) where the recording will be stored |
+
+Example Response:
+
+This response will be returned if any of the metadata keys in the table above are used in a `create` call. This is a failure response, so the `create` call will **not** be completed (i.e. the meeting will not be created).
+
+```xml
+<response>
+   <returncode>FAILED</returncode>
+   <messageKey>invalidParameters</messageKey>
+   <message>The URL you supplied has parameters that are not accepted.</message>
 </response>
 ```
