@@ -2,6 +2,8 @@ The current version of Mconf-Live implements changes in [BigBlueButton's standar
 
 ## Get Meetings
 
+What changed: Parameters were added to the response.
+
 Response:
 
 | Change | Param Name | When Returned | Type | Description |
@@ -33,6 +35,8 @@ Example Response:
 ```
 
 ## Get Meeting Info
+
+What changed: Parameters were added to the response.
 
 Response:
 
@@ -90,7 +94,10 @@ Example Response:
    <message/>
 </response>
 ```
+
 ## Join Meeting
+
+What changed: Parameters were added to the API call.
 
 Parameters:
 
@@ -100,6 +107,22 @@ Parameters:
 
 Example Requests:
 
-```
+```bash
 http://yourserver.com/bigbluebutton/api/join?meetingID=test01&password=mp&fullName=John&guest=true&checksum=1234
+```
+
+## Get Recordings
+
+What changed: Parameters were added to the API call.
+
+Parameters:
+
+| Change | Param Name | When Returned | Type | Description |
+|:------:|:----------:|:-------------:|:----:|:-----------:|
+| Added | `meta` | Optional | String | You can pass one or more metadata values to filter the recordings returned. The format of these parameters is the same as the metadata passed to the `create` call. For more information see https://code.google.com/p/bigbluebutton/wiki/API#Create_Meeting |
+
+Example Requests:
+
+```bash
+http://yourserver.com/bigbluebutton/api/getRecordings?meta_presenter=joe&meta_category=education&checksum=1234
 ```
