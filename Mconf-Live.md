@@ -6,6 +6,10 @@ To read how to install Mconf-Live and join the Global Network, see the [[Mconf G
 
 ## Changelog
 
+### mconf-live0.3.2 (June 2nd 2013)
+
+* Revisited the interface to start transmitting audio and video, making the actions more explicit in text
+
 ### mconf-live0.3.1 (May 17th 2013)
 
 * Upgraded the version of the desktop sharing applet from 0.8 to 0.8.1, which consumes much less network resources
