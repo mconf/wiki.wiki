@@ -6,6 +6,13 @@ To read how to install Mconf-Live and join the Global Network, see the [[Mconf G
 
 ## Changelog
 
+### mconf-live0.3.3 (June 6th 2013)
+
+* Fixed the duplicated audio when the user pauses the playback
+* Enable the recording server to host recordings from more than one web portal
+* Enable the ability to specify the start time of the recording playback (using &t=0h0m0s, just like YouTube)
+* Fixed bugs on recordings processing scripts (updated the rap scripts to BigBlueButton master)
+
 ### mconf-live0.3.2 (June 2nd 2013)
 
 * Revisited the interface to start transmitting audio and video, making the actions more explicit in text
