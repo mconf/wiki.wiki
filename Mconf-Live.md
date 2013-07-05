@@ -6,7 +6,7 @@ To read how to install Mconf-Live and join the Global Network, see the [[Mconf G
 
 ## Changelog
 
-### mconf-live0.3.4 (not defined yet)
+### mconf-live0.3.4 (release date not defined yet)
 
 * Better sync of the recordings playback (audio-video and video-video)
 * Included the desktop sharing in the recordings
