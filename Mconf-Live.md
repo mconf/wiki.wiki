@@ -6,6 +6,13 @@ To read how to install Mconf-Live and join the Global Network, see the [[Mconf G
 
 ## Changelog
 
+### mconf-live0.3.4 (not defined yet)
+
+* Better sync of the recordings playback (audio-video and video-video)
+* Included the desktop sharing in the recordings
+* Possibility for the moderator to remember the choice about the guests (allow or deny all)
+* Better shared notes module: no need to an external notes server, save notes to file, minor fixes)
+
 ### mconf-live0.3.3 (June 6th 2013)
 
 * Fixed the duplicated audio when the user pauses the playback
