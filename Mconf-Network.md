@@ -12,7 +12,7 @@ You can get details about how the network works in [[our wiki page that describe
 
 First of all, take some time to read about the Mconf Network at http://mconf.org/m/about/network.
 
-## Requirements
+## Requirements for the Mconf-Live server
 
 * You must install it in a **fresh** Ubuntu Server 10.04 LTS installation. It won't work on any other linux distributions or Ubuntu versions;
 * The server must be dedicated to host the Mconf Node (it can be a VPS);
@@ -24,7 +24,9 @@ First of all, take some time to read about the Mconf Network at http://mconf.org
 * Set up the NTP service properly ([see this link](http://articles.slicehost.com/2010/11/8/using-ntp-to-sync-time-on-ubuntu));
 * Subscribe to the Mconf Network members group (https://groups.google.com/d/forum/mconf-network).
 
-If you already have a Mconf node integrated to the Mconf Network and want to support recordings, these are the requirements:
+## Requirements for the Mconf Recording Server
+
+If you already have a Mconf node integrated to the Mconf Network and want to support recordings, you will need to setup a recording server following these requirements:
 
 * You must install it in a **fresh** Ubuntu Server 10.04 LTS installation. It won't work on any other linux distributions or Ubuntu versions;
 * The server must be dedicated to host the Mconf Node (it can be a VPS);

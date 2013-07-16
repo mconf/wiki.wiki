@@ -10,7 +10,7 @@
   * [[Basics|Mconf-Network#basics]]
   * [[Architecture|Mconf-Network#architecture]]
   * [[How to join the network|Mconf-Network#how-to-join-the-network]]
-    * [[Requirements|Mconf-Network#requirements]]
+    * [[Requirements for the Mconf-Live server|Mconf-Network#requirements-for-the-mconf-live-server]]
     * [[Setting up the hostname properly|Mconf-Network#setting-up-the-hostname-properly]]
     * [[Setting up the locale properly|Mconf-Network#setting-up-the-locale-properly]]
     * [[Deployment|Mconf-Network#deployment]]
