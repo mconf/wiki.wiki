@@ -77,7 +77,7 @@ This provides us historical data for every single metric being monitored and for
 
 As already commented, the Monitoring Server uses Nagios, an open source monitoring tool that can be found at: http://www.nagios.org/
 
-Also, all the plugins and tools used with Nagios that were implemented by Mconf are open source and available at: https://github.com/mconf/nagios-etc
+Also, all the plugins and tools used with Nagios that were implemented by Mconf are open source and available at: https://github.com/mconf/chef-recipes. We use and maintain recipes to
 
 ### Mconf Load Balancer
 
@@ -150,6 +150,27 @@ For the Mconf Network, this reduces the work needed from the administrators of e
 ## Resources
 
 All recipes written for Mconf are open source and available at: https://github.com/mconf/chef-recipes
+
+
+# Recording architecture
+
+The Mconf Network supports recordings in a distributed way. Mconf-Live, the base webconference system, supports recordings natively, but since it's part of a distributed environment there are many issues involved.
+
+The first issue is that the Mconf Network is a dynamic environment, nodes can be available now and unavailable later, so nobody can assume that a given server will be always available to serve recordings. The second one is that institutions must have control over their recordings, and it means that the institution must apply a proper backup policy and the institution must be responsible for the availability of that server.
+
+Therefore we design a novel architecture to support the recordings in a distributed way, making it transparent for the users and respecting the same API. You can see in a general way how it works in the figure below.
+
+<INSERT THE FIGURE HERE!!>
+
+The recording server is a Mconf-Live server with two differences: the recording server has the capability to process and host recordings, and each recording server has a RSA key pair. The key pair is used to encrypt and decrypt the recording files in their way from the Mconf-Live server to the recording server, as explained below. Each partner of the Mconf Network that wants to provide recording capabilities for its users must make available a recording server (cannot be the same server as the Mconf-Live!). The recording server can be used to host recordings created by many web portals - for instance, if the partner has Moodle and Mconf-Web integrated to the network, he can use the same recording server for both.
+
+When a user opens a room in a web portal, he's able to choose to record a session. The record option is sent to the load balancer as part of the `create` API call. The load balancer identifies which web portal is requesting such a room, and check if the owner institution has a recording server connected to the network. If the institution doesn't have a recording server, the load balancer removes the `record` flag and the session won't be recorded at all. If the institution has a recording server, then the `create` call is forwarded to the most suitable Mconf-Live server, with additional data. The additional data includes owner institution metadata (such as name and ID) and the public key of the recording server.
+
+The Mconf-Live server handles the meeting and, during the meeting, the recording files are stored temporarily in the server's disk. When the conference finishes, the Mconf-Live server then pack into a .zip file all the files related to the recording and encrypt it with a public key received by the load balancer. The .zip file is then made public through the API, and all temporary files are removed from the server.
+
+The recording server periodically pulls the load balancer for new recordings. When the Mconf-Live expose a new encrypted recording, it is visible for the load balancer, and then consequently for the recording server. If the recording server retrieves from the load balancer a recording that was not yet processed, the recording server downloads the encrypted recording, decrypts it and process it. In this step, the cycle is completed - the recording created in a Mconf-Live server is now available as a processed recording in the recording server of the owner institution.
+
+When the user wants to watch the recording, he is going to be redirected to the recording hosted in the recording server.
 
 
 # Testing
