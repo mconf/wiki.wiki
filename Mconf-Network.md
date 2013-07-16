@@ -16,13 +16,24 @@ First of all, take some time to read about the Mconf Network at http://mconf.org
 
 * You must install it in a **fresh** Ubuntu Server 10.04 LTS installation. It won't work on any other linux distributions or Ubuntu versions;
 * The server must be dedicated to host the Mconf Node (it can be a VPS);
-* The minimum hardware requirements are: 4 cores (real or virtual CPUs), 4GB of ram memory and 20GB of disk;
+* The minimum hardware requirements are: 4 cores (real or virtual CPUs), 4GB of RAM memory and 20GB of disk;
 * Be sure that you have opened for external access the ports TCP 80 (HTTP), TCP 9123 (Desktop Sharing), TCP 1935 (RTMP), UDP 5060 (SIP) and UDP 16384-32768 (RTP);
 * Your server must answer ICMP (Ping), which is used to check if your server is UP or DOWN;
 * If you intend to use a domain name (like "mconf.org"), set that up before continuing;
 * Set the server hostname properly (as described on next section);
 * Set up the NTP service properly ([see this link](http://articles.slicehost.com/2010/11/8/using-ntp-to-sync-time-on-ubuntu));
 * Subscribe to the Mconf Network members group (https://groups.google.com/d/forum/mconf-network).
+
+If you already have a Mconf node integrated to the Mconf Network and want to support recordings, these are the requirements:
+
+* You must install it in a **fresh** Ubuntu Server 10.04 LTS installation. It won't work on any other linux distributions or Ubuntu versions;
+* The server must be dedicated to host the Mconf Node (it can be a VPS);
+* The minimum hardware requirements are: 4 cores (real or virtual CPUs), 4GB of RAM memory and as much disk as you can to host recordings. Each hour of recording consume approximately 1GB, including the raw data and the processed format.
+* Be sure that you have opened for external access the ports TCP 80 (HTTP);
+* Your server must answer ICMP (Ping), which is used to check if your server is UP or DOWN;
+* If you intend to use a domain name (like "mconf.org"), set that up before continuing;
+* Set the server hostname properly (as described on next section);
+* Set up the NTP service properly ([see this link](http://articles.slicehost.com/2010/11/8/using-ntp-to-sync-time-on-ubuntu));
 
 ## Setting up the hostname properly
 
