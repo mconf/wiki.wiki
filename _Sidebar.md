@@ -5,6 +5,7 @@
 * [Mconf-Web](https://github.com/mconf/mconf-web/wiki) _(go to subproject wiki)_
 * [[Scalable Infrastructure|Mconf-Scalability]]
   * [[Load Balancer API|Mconf-LB-API]]
+  * [[Recording architecture|Recording-architecture]]
 * [[Mconf Global Network|Mconf-Network]]
   * [[Basics|Mconf-Network#basics]]
   * [[Architecture|Mconf-Network#architecture]]
