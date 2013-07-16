@@ -160,7 +160,7 @@ The first issue is that the Mconf Network is a dynamic environment, nodes can be
 
 Therefore we design a novel architecture to support the recordings in a distributed way, making it transparent for the users and respecting the same API. You can see in a general way how it works in the figure below.
 
-[[images/recording-architecture.png|images/recording-architecture.png|alt=Click to enlarge the image]]
+[Click to enlarge the image](https://raw.github.com/wiki/mconf/wiki/images/recording-architecture.png)
 _Overview of the recording architecture_
 
 The recording server is a Mconf-Live server with two differences: the recording server has the capability to process and host recordings, and each recording server has a RSA key pair. The key pair is used to encrypt and decrypt the recording files in their way from the Mconf-Live server to the recording server, as explained below. Each partner of the Mconf Network that wants to provide recording capabilities for its users must make available a recording server (cannot be the same server as the Mconf-Live!). The recording server can be used to host recordings created by more than one web portal - for instance, if the partner has Moodle and Mconf-Web integrated to the network, he can use the same recording server for both.
