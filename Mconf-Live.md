@@ -6,7 +6,10 @@ To read how to install Mconf-Live and join the Global Network, see the [[Mconf G
 
 ## Changelog
 
-### mconf-live0.3.4 (release date not defined yet)
+### mconf-live0.4 (September 1st 2013)
+* Support for all new features introduced on BigBlueButton 0.81
+
+### mconf-live0.3.4 (August 9th 2013)
 
 * Better sync of the recordings playback (audio-video and video-video)
 * Included the desktop sharing in the recordings
