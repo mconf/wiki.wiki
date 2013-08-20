@@ -1,12 +1,12 @@
-The load balancer implements [BigBlueButton's standard API](http://code.google.com/p/bigbluebutton/wiki/API), so that any application that integrates with Mconf-Live/BigBlueButton, can also be used with the load balancer. This includes [Mconf-Web](https://github.com/mconf/mconf-web/wiki) and the integrations listed in [BigBlueButton's website](http://www.bigbluebutton.org/open-source-integrations/).
+The Load Balancer (LB) implements [BigBlueButton's standard API](http://code.google.com/p/bigbluebutton/wiki/API), so that any application that integrates with Mconf-Live/BigBlueButton can also be used with the Load Balancer. This includes [Mconf-Web](https://github.com/mconf/mconf-web/wiki) and the integrations listed in [BigBlueButton's website](http://www.bigbluebutton.org/open-source-integrations/).
 
-However, the Load Balancer's API currently has some small differences from BigBlueButton's API and more could be added in the future. But it is extremely important that, even with these small differences, the existent front-end applications should not need to be adapted to use the Mconf infrastructure.
+However, the LB's API currently has some small differences from BigBlueButton's API and more could be added in the future. But it is extremely important that, even with these small differences, the existent 3rd-party applications should not need to be adapted to use the Mconf infrastructure.
 
-The differences from the API of Mconf-Live/BigBlueButton are described below.
+The differences between the API of the LB and the API of Mconf-Live/BigBlueButton are described below.
 
 ## Root path
 
-What changed: Accessing the root path of the API will return information about the server. In the load balancer some information was added to the response to include details about itself.
+What changed: Accessing the root path of the API will return information about the server. In the LB some information was added to the response to include details about itself.
 
 Response:
 
@@ -35,7 +35,7 @@ Example Response:
 
 ## Create
 
-What changed: Some metadata keys are used internally by the load balancer, so they **cannot** be used by the integrations. If a `create` call has one of the reserved metadata keys, the load balancer will respond with an error.
+What changed: Some metadata keys are used internally by the LB, so they **cannot** be used by the integrations. If a `create` call has one of the reserved metadata keys, the LB will respond with an error.
 
 Restricted keys:
 
@@ -60,8 +60,33 @@ This response will be returned if any of the metadata keys in the table above ar
 </response>
 ```
 
+## All calls: authorization
+
+<font color=red>This is not yet in effect in the [Mconf Network](https://github.com/mconf/wiki/wiki/Mconf-Network)!</font>
+
+What changed: The LB checks whether the 3rd-party application is allowed to perform the actions they are trying to perform in the API call. In a `create` call, for example, if the parameter `record` is set the LB would check if the 3rd-party application is actually allowed to record meetings or not. If it is, the call proceeds as normal. Otherwise the LB responds with an error message.
+
+The new error responses are: 
+
+| messageKey | message | When it happens? |
+|:------:|:----------:|:----------:|
+| `permissionDenied` | This application is not currently allowed to access this API. | General error for whenever the application has no access at all to the API. |
+| `permissionDenied` | This application is not allowed to record meetings. | When a `create` call tries to record but the application is not allowed to. |
+| `permissionDenied` | This application is not allowed to have any more concurrent meetings. | When a `create` call fails because the 3rd-party application already reached its limit in the number of concurrent meetings. |
+
+Example Response:
+
+```xml
+<response>
+   <returncode>FAILED</returncode>
+   <messageKey>permissionDenied</messageKey>
+   <message>This application is not currently allowed to access this API.</message>
+</response>
+```
+
+
 ## Current limitations
 
-Not all of the features available in the API of BigBlueButton/Mconf-Live are available in the load balancer. See below the list of things that are not yet implemented in the load balancer:
+Not all of the features available in the API of BigBlueButton/Mconf-Live are available in the LB. See below the list of things that are not yet implemented in the LB:
 
-* `create` calls via HTTP POST. This is used to preupload slides when creating a meeting. This means that the preupload of slides is not yet supported. For more information see [this page](https://code.google.com/p/bigbluebutton/wiki/API#Preupload_Slides). 
+* `create` calls via HTTP POST. This is used to pre-upload slides when creating a meeting. This means that the pre-upload of slides is not yet supported. For more information see [this page](https://code.google.com/p/bigbluebutton/wiki/API#Preupload_Slides). 
