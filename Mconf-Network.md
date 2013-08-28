@@ -65,28 +65,23 @@ Please pay attention at the second line, first comes the IP address of the serve
 
 ## Setting up the locale properly
 
-Please check if the locale of your server is configured properly:
+Execute the following command:
 
 ```bash
-$ cat /etc/default/locale
-LANG="en_US.UTF-8"
-```
-
-If `LANG` isn't set or has a different value, run:
-
-```bash
-sudo apt-get install language-pack-en
+echo 'LANG="en_US.UTF-8"' | sudo tee /etc/default/locale
+sudo apt-get install locales language-pack-en
 sudo update-locale LANG=en_US.UTF-8
 ```
 
-Then check again your locale:
+Then insert the following lines at the end of `~/.bashrc` and `~/.profile`:
 
-```bash
-$ cat /etc/default/locale
-LANG="en_US.UTF-8"
+```
+export LC_ALL=en_US.UTF-8
+export LANG=en_US.UTF-8
+export LANGUAGE=en_US.UTF-8
 ```
 
-If you see any other language definition (like `LC_LANG`), edit the locale file and remove them. **The content of the locale file must match exactly the content above.**
+**Reboot the server before continue.**
 
 ## Deployment
 
