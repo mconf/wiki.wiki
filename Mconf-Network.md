@@ -28,7 +28,7 @@ First of all, take some time to read about the Mconf Network at http://mconf.org
 
 If you already have a Mconf node integrated to the Mconf Network and want to support recordings, you will need to setup a recording server following these requirements:
 
-* You must install it in a **fresh** Ubuntu Server 10.04 LTS installation. It won't work on any other linux distributions or Ubuntu versions;
+* You must install it in a **fresh** Ubuntu Server 10.04 LTS **64 bits** installation. It won't work on any other linux distributions or Ubuntu versions;
 * The server must be dedicated to host the Mconf Node (it can be a VPS);
 * The minimum hardware requirements are: 4 cores (real or virtual CPUs), 4GB of RAM memory and as much disk as you can to host recordings. Each hour of recording consume approximately 1GB, including the raw data and the processed format.
 * Be sure that you have opened for external access the ports TCP 80 (HTTP);
