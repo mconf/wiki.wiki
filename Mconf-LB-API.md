@@ -60,6 +60,42 @@ This response will be returned if any of the metadata keys in the table above ar
 </response>
 ```
 
+## Servers
+
+Example call:
+
+http://127.0.0.1:3000/bigbluebutton/api/servers.json?timestamp=1&checksum=146ad52c5c82b4d948b661eb87cf6c09bd2a73fa
+
+Parameters:
+
+| Key | Description |
+|:------:|:----------:|
+| `timestamp` |  |
+| `checksum` |  |
+
+Example success response:
+
+XML
+```xml
+TBD
+```
+JSON
+```js
+TBD
+```
+
+Example failure response:
+
+XML
+```xml
+TBD
+```
+
+JSON
+```js
+TBD
+```
+
 ## All calls: authorization
 
 <font color=red>This is not yet in effect in the [Mconf Network](https://github.com/mconf/wiki/wiki/Mconf-Network)!</font>
