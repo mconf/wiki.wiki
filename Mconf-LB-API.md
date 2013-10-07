@@ -64,7 +64,7 @@ This response will be returned if any of the metadata keys in the table above ar
 
 Example call:
 
-http://127.0.0.1:3000/bigbluebutton/api/servers.json?timestamp=1&checksum=146ad52c5c82b4d948b661eb87cf6c09bd2a73fa
+http://yourserver.com/bigbluebutton/api/servers.json?timestamp=1381175025&checksum=146ad52c5c82b4d948b661eb87cf6c09bd2a73fa
 
 Parameters:
 
