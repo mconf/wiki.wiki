@@ -62,6 +62,8 @@ This response will be returned if any of the metadata keys in the table above ar
 
 ## Servers
 
+<font color=red>This is still in development (not yet deployed in the [Mconf Network](https://github.com/mconf/wiki/wiki/Mconf-Network))</font>
+
 Example call:
 
 http://yourserver.com/bigbluebutton/api/servers.json?timestamp=1381175025&checksum=146ad52c5c82b4d948b661eb87cf6c09bd2a73fa
@@ -98,7 +100,7 @@ TBD
 
 ## All calls: authorization
 
-<font color=red>This is not yet in effect in the [Mconf Network](https://github.com/mconf/wiki/wiki/Mconf-Network)!</font>
+<font color=red>This is still in development (not yet deployed in the [Mconf Network](https://github.com/mconf/wiki/wiki/Mconf-Network))</font>
 
 What changed: The LB checks whether the 3rd-party application is allowed to perform the actions they are trying to perform in the API call. In a `create` call, for example, if the parameter `record` is set the LB would check if the 3rd-party application is actually allowed to record meetings or not. If it is, the call proceeds as normal. Otherwise the LB responds with an error message.
 
