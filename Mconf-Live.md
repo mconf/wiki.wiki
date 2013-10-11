@@ -6,8 +6,14 @@ To read how to install Mconf-Live and join the Global Network, see the [[Mconf G
 
 ## Changelog
 
-### mconf-live0.4 (September 1st 2013)
-* Support for all new features introduced on BigBlueButton 0.81
+### mconf-live0.4.1 (October 18th 2013)
+* Updated the base version for BigBlueButton 0.81 RC3
+* New button on the UI to control the recording (start and stop)
+* New possibilities of participants status (raise hand, agreed, disagreed, be right back, speak slower, speak faster, speak louder, speak softer, smiles)
+
+### mconf-live0.4 (October 2nd 2013)
+* Support for all new features introduced on BigBlueButton 0.81 RC2 ([see the release notes](http://code.google.com/p/bigbluebutton/wiki/ReleaseNotes))
+* Keep the support for the features that were part of the previous release
 
 ### mconf-live0.3.4 (August 9th 2013)
 
