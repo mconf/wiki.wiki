@@ -1,4 +1,4 @@
-The Load Balancer (LB) implements [BigBlueButton's standard API](http://code.google.com/p/bigbluebutton/wiki/API), so that any application that integrates with Mconf-Live/BigBlueButton can also be used with the Load Balancer. This includes [Mconf-Web](https://github.com/mconf/mconf-web/wiki) and the integrations listed in [BigBlueButton's website](http://www.bigbluebutton.org/open-source-integrations/).
+The Load Balancer (LB) implements [BigBlueButton's standard API](http://code.google.com/p/bigbluebutton/wiki/081API), so that any application that integrates with Mconf-Live/BigBlueButton can also be used with the Load Balancer. This includes [Mconf-Web](https://github.com/mconf/mconf-web/wiki) and the integrations listed in [BigBlueButton's website](http://www.bigbluebutton.org/open-source-integrations/).
 
 However, the LB's API currently has some small differences from BigBlueButton's API and more could be added in the future. But it is extremely important that, even with these small differences, the existent 3rd-party applications should not need to be adapted to use the Mconf infrastructure.
 
@@ -68,9 +68,7 @@ This response will be returned if any of the metadata keys in the table above ar
 
 <font color=red>This is still in development (not yet deployed in the [Mconf Network](https://github.com/mconf/wiki/wiki/Mconf-Network))</font>
 
-Works in the same way it is done in [BigBlueButton's API](http://code.google.com/p/bigbluebutton/wiki/API#Preupload_Slides) (read this link for more details) and is used for:
-
-* Preupload of slides
+Works in the same way it is done in [BigBlueButton's API](http://code.google.com/p/bigbluebutton/wiki/081API#Preupload_Slides) (read this link for more details) and is used to pre-upload slides when a meeting is created.
 
 To test it you can use the command line tool `curl`. First save the following content in a file named `post_data.xml`:
 
