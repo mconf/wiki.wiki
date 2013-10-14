@@ -2,6 +2,11 @@ The Load Balancer (LB) implements [BigBlueButton's standard API](http://code.goo
 
 However, the LB's API currently has some small differences from BigBlueButton's API and more could be added in the future. But it is extremely important that, even with these small differences, the existent 3rd-party applications should not need to be adapted to use the Mconf infrastructure.
 
+This API is built on top of the API of the **latest Mconf-Live**, that is based on **BigBlueButton 0.81**. Therefore, it supports everything from this version of Mconf-Live, with the differences described below and with a few restrictions described in the end of this page. To see everything that is supported by this API, read also these links:
+
+* Latest version of Mconf-Live: https://github.com/mconf/wiki/wiki/Mconf-Live-API-Changes
+* Base version of BigBlueButton in use: http://code.google.com/p/bigbluebutton/wiki/081API
+
 The differences between the API of the LB and the API of Mconf-Live/BigBlueButton are described below.
 
 ## Root path
@@ -59,6 +64,30 @@ This response will be returned if any of the metadata keys in the table above ar
    <message>The URL you supplied has parameters that are not accepted.</message>
 </response>
 ```
+### Create via POST
+
+<font color=red>This is still in development (not yet deployed in the [Mconf Network](https://github.com/mconf/wiki/wiki/Mconf-Network))</font>
+
+Works in the same way it is done in [BigBlueButton's API](http://code.google.com/p/bigbluebutton/wiki/API#Preupload_Slides) (read this link for more details) and is used for:
+
+* Preupload of slides
+
+To test it you can use the command line tool `curl`. First save the following content in a file named `post_data.xml`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?> 
+<modules> 
+    <module name="presentation"> 
+        <document url="http://www.samplepdf.com/sample.pdf" /> 
+    </module> 
+</modules> 
+```
+Then generate a link to a create call and run:
+
+```bash
+curl -i -X POST --data-binary @post_data.xml '<your create call link>' --header "Content-Type:application/xml" 
+```
+Then, when you join the target web conference you should see [this pdf](http://www.samplepdf.com/sample.pdf) as the startup presentation.
 
 ## Servers
 
@@ -66,7 +95,9 @@ This response will be returned if any of the metadata keys in the table above ar
 
 Example call:
 
+```bash
 http://yourserver.com/bigbluebutton/api/servers.json?timestamp=1381175025&checksum=146ad52c5c82b4d948b661eb87cf6c09bd2a73fa
+```
 
 Parameters:
 
@@ -125,6 +156,9 @@ Example Response:
 
 ## Current limitations
 
-Not all of the features available in the API of BigBlueButton/Mconf-Live are available in the LB. See below the list of things that are not yet implemented in the LB:
+Almost all of the features available in the latest API of BigBlueButton/Mconf-Live are supported by the LB. See below the list of things that are not yet implemented in the LB:
 
-* `create` calls via HTTP POST. This is used to pre-upload slides when creating a meeting. This means that the pre-upload of slides is not yet supported. For more information see [this page](https://code.google.com/p/bigbluebutton/wiki/API#Preupload_Slides). 
+* The `getConfigXML` API call. This is new in BigBlueButton 0.81 and was not yet implemented in the load balancer. 
+* The `setDefaultConfigXML` API call. This is new in BigBlueButton 0.81 and was not yet implemented in the load balancer. 
+
+If you happen to try anything besides the items above that is available in the API of Mconf-Live/BigBlueButton and it's not working on the LB, please contact us.
