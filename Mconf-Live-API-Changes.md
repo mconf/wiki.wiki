@@ -1,4 +1,6 @@
-The current version of Mconf-Live implements changes in [BigBlueButton's standard API](http://code.google.com/p/bigbluebutton/wiki/API). These changes are described below.
+The latest version of Mconf-Live implements a few changes in [BigBlueButton's standard API](http://code.google.com/p/bigbluebutton/wiki/API). These changes are described below.
+
+This API is built on top of the API of **BigBlueButton 0.81** (therefore it supports everything from this version of BigBlueButton, with the differences described below).
 
 ## Get Meetings
 
