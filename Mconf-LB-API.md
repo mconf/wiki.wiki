@@ -91,7 +91,7 @@ Then, when you join the target web conference you should see [this pdf](http://w
 
 <font color=red>This is still in development (not yet deployed in the [Mconf Network](https://github.com/mconf/wiki/wiki/Mconf-Network))</font>
 
-Using `preferredServer=ipAddress` as an extra parameter to a create call, the caller is able to select a server in spite of the load balancing algorithm. If the entered address is invalid, not associated with the server in the load balancer or belongs to a server disabled in the load balancer this parameter will be ignored and the balancer will choose an appropriate server as usual. 
+Using `preferredServer=ipAddress` as an extra parameter to a create call, the caller is able to select a server in spite of the load balancing algorithm. If the entered address is invalid, not associated with a server in the load balancer or belongs to a disabled server this parameter will be ignored and a server choosen in the usual fashion. 
 
 Example call:
 
