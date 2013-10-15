@@ -87,6 +87,18 @@ curl -i -X POST --data-binary @post_data.xml '<your create call link>' --header 
 ```
 Then, when you join the target web conference you should see [this pdf](http://www.samplepdf.com/sample.pdf) as the startup presentation.
 
+### Indicating a preferred server
+
+<font color=red>This is still in development (not yet deployed in the [Mconf Network](https://github.com/mconf/wiki/wiki/Mconf-Network))</font>
+
+Using `preferredServer=ipAddress` as an extra parameter to a create call, the caller is able to select a server in spite of the load balancing algorithm. If the entered address is invalid, not associated with the server in the load balancer or belongs to a server disabled in the load balancer this parameter will be ignored and the balancer will choose an appropriate server as usual. 
+
+Example call:
+
+```bash
+http://yourserver.com/bigbluebutton/api/create?name=abc&meetingID=abc&record=false&preferredServer=143.10.10.198&checksum=345bc221f9e332702d77fdbac3862636c8aba239
+```
+
 ## Servers
 
 <font color=red>This is still in development (not yet deployed in the [Mconf Network](https://github.com/mconf/wiki/wiki/Mconf-Network))</font>
