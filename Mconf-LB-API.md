@@ -91,11 +91,13 @@ Then, when you join the target web conference you should see [this pdf](http://w
 
 <font color=red>This is still in development (not yet deployed in the [Mconf Network](https://github.com/mconf/wiki/wiki/Mconf-Network))</font>
 
-Using `preferredServer=ipAddress` as an extra parameter to a create call, the caller is able to select a server in spite of the load balancing algorithm. If the entered address is invalid, not associated with a server in the load balancer or belongs to a disabled server this parameter will be ignored and a server chosen in the usual fashion. 
+Using `preferredServer=<server>` as an extra parameter in a create call, the caller is able to select a server in spite of the load balancing algorithm. If the entered server is invalid, does not correspond to a server in the load balancer, or corresponds to a server that is disabled, this parameter will be ignored and a server will be selected using the standard load balancing algorithm.
+
+The identifier for a server is the server's IP or domain name. In the Mconf Network, these identifiers are the names shown [in the dashboard](http://lb.mconf.org/dashboard) (e.g. `rnp-bsb.mconf.org` and `mconf1.ufrgs.br`). Only a single server can be passed at a time.
 
 Example call:
 
-```bash
+```text
 http://yourserver.com/bigbluebutton/api/create?name=abc&meetingID=abc&record=false&preferredServer=143.10.10.198&checksum=345bc221f9e332702d77fdbac3862636c8aba239
 ```
 
@@ -105,7 +107,7 @@ http://yourserver.com/bigbluebutton/api/create?name=abc&meetingID=abc&record=fal
 
 Example call:
 
-```bash
+```text
 http://yourserver.com/bigbluebutton/api/servers.json?timestamp=1381175025&checksum=146ad52c5c82b4d948b661eb87cf6c09bd2a73fa
 ```
 
