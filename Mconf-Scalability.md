@@ -190,8 +190,8 @@ BBBot is open source and is available at: https://github.com/mconf/bbbot
 A list of technical tips for people using or about to use Mconf's solution for scalability. Specially useful for institutions that want to join the Mconf Network.
 
 * Learn how the API works by reading:
-  * BigBlueButton's API: http://code.google.com/p/bigbluebutton/wiki/API
-  * Mconf-Live's changes: [[here|Mconf-Live-Api-Changes]]
-  * The Load Balancer's API: [[here|Mconf-LB-API]]
+  * [[BigBlueButton's API|http://code.google.com/p/bigbluebutton/wiki/API]]
+  * [[Mconf-Live's API|Mconf-Live-Api]]
+  * [[Load Balancer's API|Mconf-LB-API]]
 * Set the HTTP header `x-forwarded-for` in your requests to the load balancer. The value of it should be the client's IP, so that the load balancer can properly select an adequate server for him. The load balancer needs this IP to define the location of the client, otherwise it will only know the location of the server that sent the request (your Moodle server, for instance). If you're using Mconf-Web you don't need to do anything, since it already sets this header by default.
 * When creating a meeting, use `meetingID` as a **random globally unique identifier (GUID)**, and `name` as the proper human readable name of the meeting. Consider that the create can fail if a `meetingID` is duplicated. You can read more about GUIDs [here](https://code.google.com/p/bigbluebutton/wiki/API#Create_Meeting), [here](http://en.wikipedia.org/wiki/Globally_unique_identifier) and [here](https://github.com/mconf/bigbluebutton_rails/wiki/How-Recordings-Work#matching-recordings-and-rooms).
