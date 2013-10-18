@@ -1,6 +1,6 @@
 * [[Home]]
 * [[Mconf-Live]]
-  * [[API Changes|Mconf-Live-Api-Changes]]
+  * [[Mconf-Live API|Mconf-Live-Api]]
 * [Mconf-Mobile](https://github.com/mconf/mconf-mobile/wiki) _(go to subproject wiki)_
 * [Mconf-Web](https://github.com/mconf/mconf-web/wiki) _(go to subproject wiki)_
 * [[Scalable Infrastructure|Mconf-Scalability]]
