@@ -1,10 +1,11 @@
 * [[Home]]
 * [[Mconf-Live]]
-  * [[Mconf-Live API|Mconf-Live-Api]]
 * [Mconf-Mobile](https://github.com/mconf/mconf-mobile/wiki) _(go to subproject wiki)_
 * [Mconf-Web](https://github.com/mconf/mconf-web/wiki) _(go to subproject wiki)_
-* [[Scalable Infrastructure|Mconf-Scalability]]
+* APIs
+  * [[Mconf-Live API|Mconf-Live-Api]]
   * [[Load Balancer API|Mconf-LB-API]]
+* [[Scalable Infrastructure|Mconf-Scalability]]
   * [[Recording architecture|Mconf-Scalability#recording-architecture]]
 * [[Mconf Global Network|Mconf-Network]]
   * [[Basics|Mconf-Network#basics]]
