@@ -23,7 +23,7 @@ Response:
 | Added | `deploy` | Always | Number | Current deploy number (incremental since the first deploy). |
 | Added | `revision` | Always | String | Current git revision. |
 
-Example Response:
+Example response:
 
 ```xml
 <response>
@@ -53,7 +53,7 @@ Restricted keys:
 | `mconflb-rec-server-url` | The recording server (url) where the recording will be stored |
 | `mconflb-rec-server-key` | The recording server (public key) where the recording will be stored |
 
-Example Response:
+Example response:
 
 This response will be returned if any of the metadata keys in the table above are used in a `create` call. This is a failure response, so the `create` call will **not** be completed (i.e. the meeting will not be created).
 
@@ -101,51 +101,105 @@ Example call:
 http://yourserver.com/bigbluebutton/api/create?name=abc&meetingID=abc&record=false&preferredServer=143.10.10.198&checksum=345bc221f9e332702d77fdbac3862636c8aba239
 ```
 
-## Servers
+## Get Servers
 
 <font color=red>This is still in development (not yet deployed in the [Mconf Network](https://github.com/mconf/wiki/wiki/Mconf-Network))</font>
+
+This is a custom API call available only on the Load Balancer.
+
+Returns a list of servers available in the Load Balancer with information about their status, geographic position and address.
+
+This call requires no parameters.
+
+Resource URL:
+
+```text
+http://yourserver.com/bigbluebutton/api/getServers?checksum=[checksum] 
+```
 
 Example call:
 
 ```text
-http://yourserver.com/bigbluebutton/api/servers.json?timestamp=1381175025&checksum=146ad52c5c82b4d948b661eb87cf6c09bd2a73fa
+http://yourserver.com/bigbluebutton/api/getServers.json?checksum=146ad52c5c82b4d948b661eb87cf6c09bd2a73fa
 ```
 
-Parameters:
+Example response:
 
-| Key | Description |
-|:------:|:----------:|
-| `timestamp` |  |
-| `checksum` |  |
-
-Example success response:
-
-XML
 ```xml
-TBD
+<response>
+  <returncode>SUCCESS</returncode>
+  <servers>
+    <server> <!-- a server that is enabled -->
+      <name>server1.org</name>
+      <address>server1.org</address>
+      <url>http://server1.org</url>
+      <status>2</status>
+      <disabledByLB>false</disabledByLB>
+      <disabledByLBReason/>
+      <geoloc>
+        <address>server1.org</address>
+        <ip>200.0.1.2</ip>
+        <countryCode>BR</countryCode>
+        <countryCode3>BRA</countryCode3>
+        <countryName>Brazil</countryName>
+        <city>Porto Alegre</city>
+        <latitude>-30.033300399780273</latitude>
+        <longitude>-51.20000076293945</longitude>
+        <continentCode>SA</continentCode>
+      </geoloc>
+      <isDisabled>false</isDisabled>
+    </server>
+    <server> <!-- a server that is disabled -->
+      <name>server2.org</name>
+      <address>server2.org</address>
+      <url>http://server2.org</url>
+      <status>2</status>
+      <disabledByLB>true</disabledByLB>
+      <disabledByLBReason>
+        The status of the service 'Mconf-Live Version' is not OK (current value: CRITICAL), The status of the service 'Processor Report' is critical or higher (current value: CRITICAL)
+      </disabledByLBReason>
+      <geoloc>
+        <address>server2.org</address>
+        <ip>81.0.1.2</ip>
+        <countryCode>DE</countryCode>
+        <countryCode3>DEU</countryCode3>
+        <countryName>Germany</countryName>
+        <city>Berlin</city>
+        <latitude>50.033987987897</latitude>
+        <longitude>13.20890898799</longitude>
+        <continentCode>EU</continentCode>
+      </geoloc>
+      <isDisabled>true</isDisabled>
+    </server>
+  </servers>
+<response>
 ```
-JSON
-```js
-TBD
-```
+Tags in the response:
 
-Example failure response:
+|  parameter | type |  meaning  |
+|:----------:|:---------:|:-----:|
+| name | string | The string used to identify this server in the Load Balancer |
+| address | string | The IP or domain of the server |
+| url | string | The entire URL of the server, including protocol and port (if not a default port) |
+| status | integer | The status of the server in the monitoring system. Can be: `0` undefined; `1` pending (a request is being made); `2` up (the server is up and running); `3` down (the server is down); `4` unreachable (the server is unreachable). These statuses are based on [the statuses of hosts on nagios](http://nagios.sourceforge.net/docs/3_0/hostchecks.html). |
+| disabledByLB | boolean,string | `true` if the server is automatically disabled by the Load Balancer, or `false` otherwise. _<font color=red>TODO: Remove?</font>_ |
+| disabledByLBReason | string | If `disabledByLB` is `true`, this tag will contain a string with all the causes that made the server be disabled. _<font color=red>TODO: Remove?</font>_ |
+| geoloc | - | A tag with nested tags including information about the geographic location of the server. This location is acquired from [GeoIP](http://www.maxmind.com/en/geolocation_landing) using the server's address. *Any* of its nested tags can be empty. |
+| isDisabled | boolean | `true` if the server is disabled (either by an administrator or automatically by the Load Balancer), or `false` otherwise. Notice that if `disabledByLB` is `true`, this will always be `true` as well, otherwise this can be either `true` (disabled by an admin) or `false` (the server is enabled). If you just need to know if the server is enabled or not and don't need to know the reasons, use this flag. |
 
-XML
-```xml
-TBD
-```
+Possible failures:
 
-JSON
-```js
-TBD
-```
+* Invalid checksum (returns the standard response as returned by BigBlueButton/Mconf-Live)
+* Unauthorized access (read [this section](https://github.com/mconf/wiki/wiki/_preview#all-calls-authorization))
+
 
 ## All calls: authorization
 
 <font color=red>This is still in development (not yet deployed in the [Mconf Network](https://github.com/mconf/wiki/wiki/Mconf-Network))</font>
 
 What changed: The LB checks whether the 3rd-party application is allowed to perform the actions they are trying to perform in the API call. In a `create` call, for example, if the parameter `record` is set the LB would check if the 3rd-party application is actually allowed to record meetings or not. If it is, the call proceeds as normal. Otherwise the LB responds with an error message.
+
+**All API calls** are subjected to this verification, so all of the responses could return one of the errors described below.
 
 The new error responses are: 
 
@@ -155,7 +209,7 @@ The new error responses are:
 | `permissionDenied` | This application is not allowed to record meetings. | When a `create` call tries to record but the application is not allowed to. |
 | `permissionDenied` | This application is not allowed to have any more concurrent meetings. | When a `create` call fails because the 3rd-party application already reached its limit in the number of concurrent meetings. |
 
-Example Response:
+Example response:
 
 ```xml
 <response>
