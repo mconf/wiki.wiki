@@ -134,8 +134,7 @@ Example response:
       <address>server1.org</address>
       <url>http://server1.org</url>
       <status>2</status>
-      <disabledByLB>false</disabledByLB>
-      <disabledByLBReason/>
+      <disableState>2</disableState>
       <geoloc>
         <address>server1.org</address>
         <ip>200.0.1.2</ip>
@@ -154,10 +153,7 @@ Example response:
       <address>server2.org</address>
       <url>http://server2.org</url>
       <status>2</status>
-      <disabledByLB>true</disabledByLB>
-      <disabledByLBReason>
-        The status of the service 'Mconf-Live Version' is not OK (current value: CRITICAL), The status of the service 'Processor Report' is critical or higher (current value: CRITICAL)
-      </disabledByLBReason>
+      <disableState>1</disableState>
       <geoloc>
         <address>server2.org</address>
         <ip>81.0.1.2</ip>
@@ -182,9 +178,8 @@ Tags in the response:
 | address | string | The IP or domain of the server |
 | url | string | The entire URL of the server, including protocol and port (if not a default port) |
 | status | integer | The status of the server in the monitoring system. Can be: `0` undefined; `1` pending (a request is being made); `2` up (the server is up and running); `3` down (the server is down); `4` unreachable (the server is unreachable). These statuses are based on [the statuses of hosts on nagios](http://nagios.sourceforge.net/docs/3_0/hostchecks.html). |
-| disabledByLB | boolean,string | `true` if the server is automatically disabled by the Load Balancer, or `false` otherwise. _<font color=red>TODO: Remove?</font>_ |
-| disabledByLBReason | string | If `disabledByLB` is `true`, this tag will contain a string with all the causes that made the server be disabled. _<font color=red>TODO: Remove?</font>_ |
-| geoloc | - | A tag with nested tags including information about the geographic location of the server. This location is acquired from [GeoIP](http://www.maxmind.com/en/geolocation_landing) using the server's address. *Any* of its nested tags can be empty. |
+| disableState | boolean | The flag that controls whether the server is `0` forcibly enabled; `1` forcibly disabled; or `3` in automatic mode. Automatic mode means that the server will be automatically disabled if its monitoring information are indicating the load balancer to disable it (according to rules specified in the load balancer). For example, if the CPU load is higher than ~70% or if the server is not responding at all. The other modes are used by admins to forcibly enable or disable a server, ignoring the status of the services. |
+| geoloc | - | A tag with nested tags including information about the geographic location of the server. This location is acquired from [GeoIP](http://www.maxmind.com/en/geolocation_landing) using the server's address. *Any* of its nested tags can be empty. The available tags are shown in the example above. |
 | isDisabled | boolean | `true` if the server is disabled (either by an administrator or automatically by the Load Balancer), or `false` otherwise. Notice that if `disabledByLB` is `true`, this will always be `true` as well, otherwise this can be either `true` (disabled by an admin) or `false` (the server is enabled). If you just need to know if the server is enabled or not and don't need to know the reasons, use this flag. |
 
 Possible failures:
