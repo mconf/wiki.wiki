@@ -185,7 +185,7 @@ Tags in the response:
 Possible failures:
 
 * Invalid checksum (returns the standard response as returned by BigBlueButton/Mconf-Live)
-* Unauthorized access (read [this section](https://github.com/mconf/wiki/wiki/_preview#all-calls-authorization))
+* Unauthorized access (read [this section](https://github.com/mconf/wiki/wiki/Mconf-LB-API#all-calls-authorization))
 
 
 ## All calls: authorization
