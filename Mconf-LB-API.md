@@ -66,8 +66,6 @@ This response will be returned if any of the metadata keys in the table above ar
 ```
 ### Create via POST
 
-<font color=red>This is still in development (not yet deployed in the [Mconf Network](https://github.com/mconf/wiki/wiki/Mconf-Network))</font>
-
 Works in the same way it is done in [BigBlueButton's API](http://code.google.com/p/bigbluebutton/wiki/081API#Preupload_Slides) (read this link for more details) and is used to pre-upload slides when a meeting is created.
 
 To test it you can use the command line tool `curl`. First save the following content in a file named `post_data.xml`:
@@ -89,8 +87,6 @@ Then, when you join the target web conference you should see [this pdf](http://w
 
 ### Indicating a preferred server
 
-<font color=red>This is still in development (not yet deployed in the [Mconf Network](https://github.com/mconf/wiki/wiki/Mconf-Network))</font>
-
 Using `preferredServer=<server>` as an extra parameter in a create call, the caller is able to select a server in spite of the load balancing algorithm. If the entered server is invalid, does not correspond to a server in the load balancer, or corresponds to a server that is disabled, this parameter will be ignored and a server will be selected using the standard load balancing algorithm.
 
 The identifier for a server is the server's IP or domain name. In the Mconf Network, these identifiers are the names shown [in the dashboard](http://lb.mconf.org/dashboard) (e.g. `rnp-bsb.mconf.org` and `mconf1.ufrgs.br`). Only a single server can be passed at a time.
@@ -102,8 +98,6 @@ http://yourserver.com/bigbluebutton/api/create?name=abc&meetingID=abc&record=fal
 ```
 
 ## Get Servers
-
-<font color=red>This is still in development (not yet deployed in the [Mconf Network](https://github.com/mconf/wiki/wiki/Mconf-Network))</font>
 
 This is a custom API call available only on the Load Balancer.
 
@@ -189,8 +183,6 @@ Possible failures:
 
 
 ## All calls: authorization
-
-<font color=red>This is still in development (not yet deployed in the [Mconf Network](https://github.com/mconf/wiki/wiki/Mconf-Network))</font>
 
 What changed: The LB checks whether the 3rd-party application is allowed to perform the actions they are trying to perform in the API call. In a `create` call, for example, if the parameter `record` is set the LB would check if the 3rd-party application is actually allowed to record meetings or not. If it is, the call proceeds as normal. Otherwise the LB responds with an error message.
 
