@@ -6,6 +6,14 @@ To read how to install Mconf-Live and join the Global Network, see the [[Mconf G
 
 ## Changelog
 
+### mconf-live0.4.3 (December 2nd 2013)
+* Support for presenter hardware to change the slides of the presentation (as well as the arrow keys)
+* Possibility to download the HTML5 playback to a local storage and watch it as the normal online presentation playback (Mozilla Firefox only)
+
+### mconf-live0.4.2 (November 8th 2013)
+* Updated the base version for BigBlueButton 0.81 (final release)
+* Ability for the moderator to change the role of other participants (promote viewer to moderator, or demote moderator do viewer)
+
 ### mconf-live0.4.1 (October 18th 2013)
 * Updated the base version for BigBlueButton 0.81 RC3
 * New button on the UI to control the recording (start and stop)
