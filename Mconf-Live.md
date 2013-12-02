@@ -77,10 +77,7 @@ To read how to install Mconf-Live and join the Global Network, see the [[Mconf G
 
 ## Roadmap
 
-### mconf-live0.4 (?)
-
 * _To be defined..._
-
 
 ## BigBlueButton
 
