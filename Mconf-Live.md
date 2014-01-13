@@ -6,6 +6,10 @@ To read how to install Mconf-Live and join the Global Network, see the [[Mconf G
 
 ## Changelog
 
+### mconf-live0.5.0 (January 13th 2014)
+* Support for audio WebRTC on Google Chrome
+* Possibility to download the presentations during the session. Presenter is able to allow or not the users to download his presentation file
+
 ### mconf-live0.4.3 (December 2nd 2013)
 * Support for presenter hardware to change the slides of the presentation (as well as the arrow keys)
 * Possibility to download the HTML5 playback to a local storage and watch it as the normal online presentation playback (Mozilla Firefox only)
