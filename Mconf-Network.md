@@ -69,16 +69,16 @@ Execute the following command:
 
 ```bash
 echo 'LANG="en_US.UTF-8"' | sudo tee /etc/default/locale
-sudo apt-get install locales language-pack-en
+sudo apt-get update && sudo apt-get install locales language-pack-en
 sudo update-locale LANG=en_US.UTF-8
 ```
 
 Then insert the following lines at the end of `~/.bashrc` and `~/.profile`:
 
 ```
-export LC_ALL=en_US.UTF-8
-export LANG=en_US.UTF-8
-export LANGUAGE=en_US.UTF-8
+echo 'export LC_ALL=en_US.UTF-8' | tee -a ~/.profile | tee -a ~/.bashrc
+echo 'export LANG=en_US.UTF-8' | tee -a ~/.profile | tee -a ~/.bashrc
+echo 'export LANGUAGE=en_US.UTF-8' | tee -a ~/.profile | tee -a ~/.bashrc
 ```
 
 **Reboot the server before continue.**
