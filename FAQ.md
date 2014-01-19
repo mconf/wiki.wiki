@@ -71,6 +71,27 @@ If you're using **Capistrano**, whenever you update the code in your deployment 
 cap production rake:invoke TASK=jobs:queued # prints the queued jobs
 ```
 
+### Advanced commands
+
+In rails console (`RAILS_ENV=production bundle exec rails s`):
+
+```ruby
+# find how many jobs are in the queue
+Delayed::Job.find(:all).count
+# retry a single job
+Delayed::Job.find(:all)[0].payload_object.perform
+# for all jobs
+Delayed::Job.find(:all).each { |j|
+  begin
+    j.payload_object.perform
+  rescue Exception => e
+    puts e.inspect
+  end
+}
+# remove a job
+Delayed::Job.find(:all)[0].destroy
+```
+
 ### Wrong username and/or password for MySQL
 
 The following box shows an example of an error that occurs when your Mysql2 user and/or password are wrong and you're trying to setup Mconf-Web. The following error has happened trying to setup a production environment using the wrong database password for the user "root".
