@@ -39,29 +39,16 @@ If you already have a Mconf node integrated to the Mconf Network and want to sup
 
 ## Setting up the hostname properly
 
-Since the hostname + domain will identify the server on the Mconf Chef Server, it needs to be set up properly. **Suppose that your server URL is _mconf1.ufrgs.br_**, your hostname must be set on `/etc/hostname` as follows:
+Since the hostname + domain will identify the server on the Mconf Chef Server, it needs to be set up properly. **Suppose that your server URL is _mconf1.ufrgs.br_**, use the following code replacing **mconf1.ufrgs.br** by the domain name you are going to use:
 
 ```bash
-$ cat /etc/hostname 
-mconf1
+HOSTNAME=mconf1.ufrgs.br
+sudo hostname "$HOSTNAME"
+echo "$HOSTNAME" | sudo tee /etc/hostname
+echo -e "127.0.0.2 `hostname` `hostname -s`" | sudo tee -a /etc/hosts
 ```
 
-And your `/etc/hosts` must be set as follows:
-
-```bash
-$ cat /etc/hosts
-127.0.0.1       localhost
-143.54.31.81     mconf1.ufrgs.br        mconf1
-
-# The following lines are desirable for IPv6 capable hosts
-::1     localhost ip6-localhost ip6-loopback
-fe00::0 ip6-localnet
-ff00::0 ip6-mcastprefix
-ff02::1 ip6-allnodes
-ff02::2 ip6-allrouters
-```
-
-Please pay attention at the second line, first comes the IP address of the server, then the hostname followed by the domain name, and then just the hostname. This way, when the server gets registered on Chef Server, it will be identified correctly as `mconf1.ufrgs.br`. **These configurations must be done before install the Chef Client - if you want to modify these configurations later, please contact support AT mconf.org.**
+**These configurations must be done before install the Chef Client - if you want to modify these configurations later, please contact support AT mconf.org.**
 
 ## Setting up the locale properly
 
@@ -126,44 +113,36 @@ Then copy the script below and paste it in a file named `install-mconf-chef.sh`:
 ```bash
 #!/bin/bash
 
-set -e
-
 if [ ! -f /etc/chef/validation.pem ]
 then
       echo "No validation key found (/etc/chef/validation.pem), aborting..."
       exit 1
 fi
 
-# http://code.google.com/p/bigbluebutton/wiki/InstallationUbuntu#2._Install_Ruby
-sudo apt-get update && sudo apt-get -y install zlib1g-dev libssl-dev libreadline5-dev libyaml-dev build-essential bison checkinstall libffi5 gcc checkinstall libreadline5 libyaml-0-2
+sudo apt-get -y purge ".*ruby.*" > /dev/null 2>&1
 
-cd /tmp
-wget -N http://ftp.ruby-lang.org/pub/ruby/1.9/ruby-1.9.2-p290.tar.gz
-tar xvzf ruby-1.9.2-p290.tar.gz
-cd ruby-1.9.2-p290
-./configure --prefix=/usr\
-            --program-suffix=1.9.2\
-            --with-ruby-version=1.9.2\
-            --disable-install-doc
-make
-sudo checkinstall -D -y\
-                  --fstrans=no\
-                  --nodoc\
-                  --pkgname='ruby1.9.2'\
-                  --pkgversion='1.9.2-p290'\
-                  --provides='ruby'\
-                  --requires='libc6,libffi5,libgdbm3,libncurses5,libreadline5,openssl,libyaml-0-2,zlib1g'\
-                  --maintainer=brendan.ribera@gmail.com
+set -e
+
+sudo apt-get update
+sudo apt-get -y install wget
+
+wget http://dev.mconf.org/apt-repo/files/ruby1.9.2_1.9.2-p290-1_amd64.deb
+set +e
+sudo dpkg -i ruby1.9.2_1.9.2-p290-1_amd64.deb
+rm ruby1.9.2_1.9.2-p290-1_amd64.deb
+set -e
+sudo apt-get -f -y install
 sudo update-alternatives --install /usr/bin/ruby ruby /usr/bin/ruby1.9.2 500 \
                          --slave /usr/bin/ri ri /usr/bin/ri1.9.2 \
                          --slave /usr/bin/irb irb /usr/bin/irb1.9.2 \
                          --slave /usr/bin/erb erb /usr/bin/erb1.9.2 \
                          --slave /usr/bin/rdoc rdoc /usr/bin/rdoc1.9.2
 sudo update-alternatives --install /usr/bin/gem gem /usr/bin/gem1.9.2 500
-sudo rm -r /tmp/ruby-1.9.2-p290*
 
 cd ~/
-sudo gem install chef --version '= 10.24.0' --no-ri --no-rdoc
+
+sudo apt-get -y install build-essential ntp
+sudo gem install chef --version '= 11.6.0' --no-ri --no-rdoc
 
 # http://www.thelinuxdaily.com/2010/05/echo-or-cat-multiple-lines-or-paragraph-of-text-from-within-a-shell-script/
 cat > client.rb << EOF
