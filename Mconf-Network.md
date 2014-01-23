@@ -56,7 +56,7 @@ Execute the following command:
 
 ```bash
 echo 'LANG="en_US.UTF-8"' | sudo tee /etc/default/locale
-sudo apt-get update && sudo apt-get install locales language-pack-en
+sudo apt-get update && sudo apt-get -y install locales language-pack-en
 sudo update-locale LANG=en_US.UTF-8
 ```
 
