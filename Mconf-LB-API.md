@@ -114,7 +114,7 @@ http://yourserver.com/bigbluebutton/api/getServers?checksum=[checksum]
 Example call:
 
 ```text
-http://yourserver.com/bigbluebutton/api/getServers.json?checksum=146ad52c5c82b4d948b661eb87cf6c09bd2a73fa
+http://yourserver.com/bigbluebutton/api/getServers?checksum=146ad52c5c82b4d948b661eb87cf6c09bd2a73fa
 ```
 
 Example response:
@@ -180,6 +180,108 @@ Possible failures:
 
 * Invalid checksum (returns the standard response as returned by BigBlueButton/Mconf-Live)
 * Unauthorized access (read [this section](https://github.com/mconf/wiki/wiki/Mconf-LB-API#all-calls-authorization))
+
+
+
+## Get Meeting Events
+
+**_<font color='red'>This call is not yet available in the [Mconf Network](http://mconf.org/m/about/network)</font>_**
+
+This is a custom API call available only on the Load Balancer.
+
+Returns a list of meetings that happened during the period selected and the users that participated in these meetings.
+
+This call requires no parameters, but accepts the following parameters:
+
+| Param Name | Required / Optional | Type | Description |
+|:----------:|:-------------:|:----:|:-----------:|
+| `createdAt` | Optional | Date | Return only meetings created on this day or later. Use the format `YYYY-MM-DD` (year-month-day). |
+| `endedAt` | Optional | String | Return only meetings that ended on this day or before it. Meetings that are happening right now will not be returned. Use the format `YYYY-MM-DD` (year-month-day). |
+| `users` | Optional | String | Return only meetings that had at least this number of users (default: 1). |
+| `limit` | Optional | Number | Limit the number of results (default: 50). |
+
+If no parameters are specified, the call will return **the last 50 meetings that had at least 1 user in it**.
+
+The response is always **ordered by `createdAt` (when the meeting started) in descending order (the last meetings that happened are in the top)**.
+
+Resource URL:
+
+```text
+http://yourserver.com/bigbluebutton/api/getMeetingEvents?checksum=[checksum] 
+```
+
+Example calls:
+
+```text
+http://yourserver.com/bigbluebutton/api/getMeetingEvents?checksum=146ad52c5c82b4d948b661eb87cf6c09bd2a73fa
+http://yourserver.com/bigbluebutton/api/getMeetingEvents?createdAt=2014-01-10&createdAt=2014-01-20&users=2&limit=20&checksum=146ad52c5c82b4d948b661eb87cf6c09bd2a73fa
+```
+
+Example response:
+
+```xml
+<response>
+  <returncode>SUCCESS</returncode>
+  <events>
+    <event> <!-- a meeting that had participants -->
+      <meetingID>random-789</meetingID>
+      <name>random-789</name>
+      <createdAt>1391035535000</createdAt>
+      <endedAt>1391035779000</endedAt>
+      <server>
+        <name>server1.mconf.org</name>
+        <url>http://server1.mconf.org</url>
+      </server>
+      <users>
+        <user>
+          <name>User 7181646</name>
+          <role>moderator</role>
+          <createdAt>1391035535000</createdAt>
+        </user>
+      </users>
+    </event>
+    <event> <!-- a meeting that had no participants -->
+      <meetingID>random-123</meetingID>
+      <name>random-123</name>
+      <createdAt>1391035256000</createdAt>
+      <endedAt>1391035353000</endedAt>
+      <server>
+        <name>server2.mconf.org</name>
+        <url>http://server2.mconf.org</url>
+      </server>
+      <users />
+    </event>
+  </events>
+<response>
+```
+
+Tags in the response:
+
+|  parameter | type |  meaning  |
+|:----------:|:---------:|:-----:|
+| meetingID | string | The ID the identifies the meeting, as used in the `create` call. |
+| name | string | The name of the meeting, as used in the `create` call. |
+| createdAt | timestamp | The timestamp for when the meeting was created (when the `create` call was performed).  |
+| endedAt | timestamp | The timestamp for when the meeting ended. |
+| server | - | A tag with nested tags that describe the server in which the meeting happened. Contains the tags: `name`: a string that identifies the server in the Load Balancer; `url`: the base URL of the server. |
+| users | - | A list of all the users that participated in the meeting. See details in the table below. |
+
+Tags inside `<users>`:
+
+|  parameter | type |  meaning  |
+|:----------:|:---------:|:-----:|
+| name | string | The name of the user, the same as `fullName` in a `join` call. |
+| role | string | The role of the user in the meeting, one of the options: `attendee`, `moderator`. |
+| createdAt | timestamp | The timestamp for when the user joined the meeting (when the `join` call was performed).  |
+
+Possible failures:
+
+* Invalid checksum (returns the standard response as returned by BigBlueButton/Mconf-Live)
+* Unauthorized access (read [this section](https://github.com/mconf/wiki/wiki/Mconf-LB-API#all-calls-authorization))
+* Invalid parameter **_<font color='red'>TODO: add an example</font>_**
+
+
+
 
 
 ## All calls: authorization
