@@ -106,11 +106,13 @@ curl -i -X POST --data-binary @post_data.xml '<your create call link>' --header 
 ```
 Then, when you join the target web conference you should see [this pdf](http://www.samplepdf.com/sample.pdf) as the startup presentation.
 
+You can also test it using the [API Mate](http://mconf.github.io/api-mate/).
+
 #### Indicating a preferred server
 
-Using `preferredServer=<server>` as an extra parameter in a create call, the caller is able to select a server in spite of the load balancing algorithm. If the entered server is invalid, does not correspond to a server in the load balancer, or corresponds to a server that is disabled, this parameter will be ignored and a server will be selected using the standard load balancing algorithm.
+Using `preferredServer=<server>` as an extra parameter in a `create` call, the caller is able to select a server in which the web conference will be created in spite of the load balancing algorithm. If the entered server is invalid, does not correspond to a server in the load balancer, or corresponds to a server that is disabled, this parameter will be ignored and a server will be selected using the standard load balancing algorithm. Only a single server can be passed at a time.
 
-The identifier for a server is the server's IP or domain name. In the Mconf Network, these identifiers are the names shown [in the dashboard](http://lb.mconf.org/dashboard) (e.g. `rnp-bsb.mconf.org` and `mconf1.ufrgs.br`). Only a single server can be passed at a time.
+The identifier for a server is the server's IP or domain name. In the Mconf Network, these identifiers are the names shown [in the dashboard](http://lb.mconf.org/dashboard) (e.g. `rnp-bsb.mconf.org` and `mconf1.ufrgs.br`). To get the list of servers available programmatically, use the API call [`getServers`](#wiki-get-servers)
 
 Example call:
 
@@ -219,9 +221,10 @@ Tags in the response:
 
 
 
+
 ## Get Meeting Events
 
-**_<font color='red'>This call is not yet available in the [Mconf Network](http://mconf.org/m/about/network)</font>_**
+**_<font color='red'>Note: This call is not yet available in the [Mconf Network](http://mconf.org/m/about/network)</font>_**
 
 This is a custom API call available only on the Load Balancer.
 
@@ -297,8 +300,8 @@ No parameters are required, but the following parameters are accepted:
 | Param Name | Required / Optional | Type | Description |
 |:----------:|:-------------:|:----:|:-----------:|
 | `createdAt` | Optional | Date | Return only meetings created on this day or later. Use the format `YYYY-MM-DD` (year-month-day). |
-| `endedAt` | Optional | String | Return only meetings that ended on this day or before it. Meetings that are happening right now will not be returned. Use the format `YYYY-MM-DD` (year-month-day). |
-| `users` | Optional | String | Return only meetings that had at least this number of users (default: 1). |
+| `endedAt` | Optional | Date | Return only meetings that ended on this day or before it. Meetings that are happening right now will not be returned. Use the format `YYYY-MM-DD` (year-month-day). |
+| `users` | Optional | Number | Return only meetings that had at least this number of users (default: 1). |
 | `limit` | Optional | Number | Limit the number of results (default: 50). |
 
 #### Tags in the response
@@ -333,11 +336,13 @@ Tags inside `<users>`:
 
 ## All calls: authorization
 
-What changed: The LB checks whether the 3rd-party application is allowed to perform the actions they are trying to perform in the API call. In a `create` call, for example, if the parameter `record` is set the LB would check if the 3rd-party application is actually allowed to record meetings or not. If it is, the call proceeds as normal. Otherwise the LB responds with an error message.
+#### What changed
 
-**All API calls** are subjected to this verification, so all of the responses could return one of the errors described below.
+The LB checks whether the 3rd-party application is allowed to perform the actions it is trying to perform in the API. In a `create` call, for example, if the parameter `record` is set to `true`, the LB will check if the 3rd-party application is actually allowed to record meetings or not. If it is, the call proceeds as normal. Otherwise the LB responds with an error message.
 
-The new error responses are: 
+**All API calls** are subjected to this verification, so all of the API calls could return one of the errors described below.
+
+#### New error responses 
 
 | messageKey | message | When it happens? |
 |:------:|:----------:|:----------:|
@@ -345,7 +350,7 @@ The new error responses are:
 | `permissionDenied` | This application is not allowed to record meetings. | When a `create` call tries to record but the application is not allowed to. |
 | `permissionDenied` | This application is not allowed to have any more concurrent meetings. | When a `create` call fails because the 3rd-party application already reached its limit in the number of concurrent meetings. |
 
-Example response:
+#### Example of an error response
 
 ```xml
 <response>
