@@ -7,7 +7,7 @@ This API is built on top of the API of the **latest Mconf-Live**, that is based 
 * Latest version of Mconf-Live: https://github.com/mconf/wiki/wiki/Mconf-Live-API-Changes
 * Base version of BigBlueButton in use: http://code.google.com/p/bigbluebutton/wiki/081API
 
-The differences between the API of the LB and the API of Mconf-Live/BigBlueButton are described below.
+The differences between the API of the LB and the API of Mconf-Live/BigBlueButton are described below, as well as are the new API calls that were added to the LB.
 
 
 
@@ -212,8 +212,8 @@ Tags in the response:
 
 #### Possible failure responses
 
-* Invalid checksum (returns the standard response as returned by BigBlueButton/Mconf-Live)
-* Unauthorized access (read [this section](https://github.com/mconf/wiki/wiki/Mconf-LB-API#wiki-all-calls-authorization))
+* Invalid checksum (returns the standard response as returned by BigBlueButton/Mconf-Live, see an example in [this section](#wiki-standard-error-responses))
+* Unauthorized access (read [this section](#wiki-all-calls-authorization))
 
 
 
@@ -280,6 +280,16 @@ http://yourserver.com/bigbluebutton/api/getMeetingEvents?createdAt=2014-01-10&cr
 <response>
 ```
 
+#### Example of an empty response
+
+```xml
+<response>
+  <returncode>SUCCESS</returncode>
+  <events/>
+</response>
+```
+
+
 #### Parameters
 
 No parameters are required, but the following parameters are accepted:
@@ -313,9 +323,9 @@ Tags inside `<users>`:
 
 #### Possible failure responses
 
-* Invalid checksum (returns the standard response as returned by BigBlueButton/Mconf-Live)
-* Unauthorized access (read [this section](https://github.com/mconf/wiki/wiki/Mconf-LB-API#wiki-all-calls-authorization))
-* Invalid parameter **_<font color='red'>TODO: add an example</font>_**
+* Invalid checksum (returns the standard response as returned by BigBlueButton/Mconf-Live, see an example in [this section](#wiki-standard-error-responses))
+* Unauthorized access (read [this section](#wiki-all-calls-authorization))
+* Invalid parameter (see an example in [this section](#wiki-standard-error-responses))
 
 
 
@@ -342,6 +352,51 @@ Example response:
    <returncode>FAILED</returncode>
    <messageKey>permissionDenied</messageKey>
    <message>This application is not currently allowed to access this API.</message>
+</response>
+```
+
+
+## Standard error responses
+
+This section contains examples of some standard error responses returned by the LB and, some of them, also by Mconf-Live/BigBlueButton. These are not all the possible error responses, just the most common ones.
+
+#### Checksum error
+
+```xml
+<response>
+  <returncode>FAILED</returncode>
+  <messageKey>checksumError</messageKey>
+  <message>You did not pass the checksum security check.</message>
+</response>
+```
+
+#### Invalid meetingID
+
+```xml
+<response>
+  <returncode>FAILED</returncode>
+  <messageKey>invalidMeetingIdentifier</messageKey>
+  <message>The meeting ID that you supplied did not match any existing meetings.</message>
+</response>
+```
+
+#### Missing meetingID
+
+```xml
+<response>
+  <returncode>FAILED</returncode>
+  <messageKey>missingParamMeetingID</messageKey>
+  <message>You must specify a meeting ID for the meeting.</message>
+</response>
+```
+
+#### Invalid parameters
+
+```xml
+<response>
+  <returncode>FAILED</returncode>
+  <messageKey>invalidParameters</messageKey>
+  <message>The URL you supplied has parameters that are not accepted.</message>
 </response>
 ```
 
