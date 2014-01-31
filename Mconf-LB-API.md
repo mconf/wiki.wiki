@@ -9,11 +9,20 @@ This API is built on top of the API of the **latest Mconf-Live**, that is based 
 
 The differences between the API of the LB and the API of Mconf-Live/BigBlueButton are described below.
 
+
+
+
 ## Root path
 
-What changed: Accessing the root path of the API will return information about the server. In the LB some information was added to the response to include details about itself.
+#### Base URL
 
-Response:
+`/bigbluebutton/api/`
+
+#### What changed
+
+Accessing the root path of the API will return information about the server. In the Load Balancer some information was added to the **response** to include details about itself.
+
+#### Response
 
 | Change | Param Name | When Returned | Type | Description |
 |:------:|:----------:|:-------------:|:----:|:-----------:|
@@ -23,7 +32,7 @@ Response:
 | Added | `deploy` | Always | Number | Current deploy number (incremental since the first deploy). |
 | Added | `revision` | Always | String | Current git revision. |
 
-Example response:
+#### Example response
 
 ```xml
 <response>
@@ -38,11 +47,21 @@ Example response:
 </response>
 ```
 
+
+
+
 ## Create
 
-What changed: Some metadata keys are used internally by the LB, so they **cannot** be used by the integrations. If a `create` call has one of the reserved metadata keys, the LB will respond with an error.
+#### Base URL
 
-Restricted keys:
+`/bigbluebutton/api/create`
+
+
+#### What changed
+
+Some metadata keys are used internally by the Load Balancer, so they **cannot** be used by the integrations. If a `create` call has one of the reserved metadata keys, the Load Balancer will respond with an error.
+
+#### Restricted keys
 
 | Key | Description |
 |:------:|:----------:|
@@ -53,7 +72,7 @@ Restricted keys:
 | `mconflb-rec-server-url` | The recording server (url) where the recording will be stored |
 | `mconflb-rec-server-key` | The recording server (public key) where the recording will be stored |
 
-Example response:
+#### Example response
 
 This response will be returned if any of the metadata keys in the table above are used in a `create` call. This is a failure response, so the `create` call will **not** be completed (i.e. the meeting will not be created).
 
@@ -64,7 +83,9 @@ This response will be returned if any of the metadata keys in the table above ar
    <message>The URL you supplied has parameters that are not accepted.</message>
 </response>
 ```
-### Create via POST
+
+
+#### Create via POST
 
 Works in the same way it is done in [BigBlueButton's API](http://code.google.com/p/bigbluebutton/wiki/081API#Preupload_Slides) (read this link for more details) and is used to pre-upload slides when a meeting is created.
 
@@ -85,7 +106,7 @@ curl -i -X POST --data-binary @post_data.xml '<your create call link>' --header 
 ```
 Then, when you join the target web conference you should see [this pdf](http://www.samplepdf.com/sample.pdf) as the startup presentation.
 
-### Indicating a preferred server
+#### Indicating a preferred server
 
 Using `preferredServer=<server>` as an extra parameter in a create call, the caller is able to select a server in spite of the load balancing algorithm. If the entered server is invalid, does not correspond to a server in the load balancer, or corresponds to a server that is disabled, this parameter will be ignored and a server will be selected using the standard load balancing algorithm.
 
@@ -97,27 +118,33 @@ Example call:
 http://yourserver.com/bigbluebutton/api/create?name=abc&meetingID=abc&record=false&preferredServer=143.10.10.198&checksum=345bc221f9e332702d77fdbac3862636c8aba239
 ```
 
+
+
+
+
+
+
+
 ## Get Servers
 
 This is a custom API call available only on the Load Balancer.
 
+#### Base URL
+
+`/bigbluebutton/api/getServers`
+
+
+#### Description
+
 Returns a list of servers available in the Load Balancer with information about their status, geographic position and address.
 
-This call requires no parameters.
-
-Resource URL:
-
-```text
-http://yourserver.com/bigbluebutton/api/getServers?checksum=[checksum] 
-```
-
-Example call:
+#### Example call:
 
 ```text
 http://yourserver.com/bigbluebutton/api/getServers?checksum=146ad52c5c82b4d948b661eb87cf6c09bd2a73fa
 ```
 
-Example response:
+#### Example response:
 
 ```xml
 <response>
@@ -164,6 +191,13 @@ Example response:
   </servers>
 <response>
 ```
+
+#### Parameters
+
+This call requires no parameters.
+
+#### Tags in the response
+
 Tags in the response:
 
 |  parameter | type |  meaning  |
@@ -176,10 +210,12 @@ Tags in the response:
 | geoloc | - | A tag with nested tags including information about the geographic location of the server. This location is acquired from [GeoIP](http://www.maxmind.com/en/geolocation_landing) using the server's address. *Any* of its nested tags can be empty. The available tags are shown in the example above. |
 | isDisabled | boolean | `true` if the server is disabled (either by an administrator or automatically by the Load Balancer), or `false` otherwise. Notice that if `disabledByLB` is `true`, this will always be `true` as well, otherwise this can be either `true` (disabled by an admin) or `false` (the server is enabled). If you just need to know if the server is enabled or not and don't need to know the reasons, use this flag. |
 
-Possible failures:
+#### Possible failure responses
 
 * Invalid checksum (returns the standard response as returned by BigBlueButton/Mconf-Live)
-* Unauthorized access (read [this section](https://github.com/mconf/wiki/wiki/Mconf-LB-API#all-calls-authorization))
+* Unauthorized access (read [this section](https://github.com/mconf/wiki/wiki/Mconf-LB-API#wiki-all-calls-authorization))
+
+
 
 
 
@@ -189,35 +225,24 @@ Possible failures:
 
 This is a custom API call available only on the Load Balancer.
 
+#### Base URL
+
+`/bigbluebutton/api/getMeetingEvents`
+
+#### Description
+
 Returns a list of meetings that happened during the period selected and the users that participated in these meetings.
 
-This call requires no parameters, but accepts the following parameters:
+This call requires no parameters. If no parameters are specified, the call will return **the last 50 meetings that had at least 1 user in it**. The response is always **ordered by `createdAt` (when the meeting started) in descending order (the last meetings that happened are in the top)**.
 
-| Param Name | Required / Optional | Type | Description |
-|:----------:|:-------------:|:----:|:-----------:|
-| `createdAt` | Optional | Date | Return only meetings created on this day or later. Use the format `YYYY-MM-DD` (year-month-day). |
-| `endedAt` | Optional | String | Return only meetings that ended on this day or before it. Meetings that are happening right now will not be returned. Use the format `YYYY-MM-DD` (year-month-day). |
-| `users` | Optional | String | Return only meetings that had at least this number of users (default: 1). |
-| `limit` | Optional | Number | Limit the number of results (default: 50). |
-
-If no parameters are specified, the call will return **the last 50 meetings that had at least 1 user in it**.
-
-The response is always **ordered by `createdAt` (when the meeting started) in descending order (the last meetings that happened are in the top)**.
-
-Resource URL:
-
-```text
-http://yourserver.com/bigbluebutton/api/getMeetingEvents?checksum=[checksum] 
-```
-
-Example calls:
+#### Example calls
 
 ```text
 http://yourserver.com/bigbluebutton/api/getMeetingEvents?checksum=146ad52c5c82b4d948b661eb87cf6c09bd2a73fa
 http://yourserver.com/bigbluebutton/api/getMeetingEvents?createdAt=2014-01-10&createdAt=2014-01-20&users=2&limit=20&checksum=146ad52c5c82b4d948b661eb87cf6c09bd2a73fa
 ```
 
-Example response:
+#### Example response
 
 ```xml
 <response>
@@ -255,7 +280,18 @@ Example response:
 <response>
 ```
 
-Tags in the response:
+#### Parameters
+
+No parameters are required, but the following parameters are accepted:
+
+| Param Name | Required / Optional | Type | Description |
+|:----------:|:-------------:|:----:|:-----------:|
+| `createdAt` | Optional | Date | Return only meetings created on this day or later. Use the format `YYYY-MM-DD` (year-month-day). |
+| `endedAt` | Optional | String | Return only meetings that ended on this day or before it. Meetings that are happening right now will not be returned. Use the format `YYYY-MM-DD` (year-month-day). |
+| `users` | Optional | String | Return only meetings that had at least this number of users (default: 1). |
+| `limit` | Optional | Number | Limit the number of results (default: 50). |
+
+#### Tags in the response
 
 |  parameter | type |  meaning  |
 |:----------:|:---------:|:-----:|
@@ -274,10 +310,11 @@ Tags inside `<users>`:
 | role | string | The role of the user in the meeting, one of the options: `attendee`, `moderator`. |
 | createdAt | timestamp | The timestamp for when the user joined the meeting (when the `join` call was performed).  |
 
-Possible failures:
+
+#### Possible failure responses
 
 * Invalid checksum (returns the standard response as returned by BigBlueButton/Mconf-Live)
-* Unauthorized access (read [this section](https://github.com/mconf/wiki/wiki/Mconf-LB-API#all-calls-authorization))
+* Unauthorized access (read [this section](https://github.com/mconf/wiki/wiki/Mconf-LB-API#wiki-all-calls-authorization))
 * Invalid parameter **_<font color='red'>TODO: add an example</font>_**
 
 
