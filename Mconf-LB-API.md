@@ -224,8 +224,6 @@ Tags in the response:
 
 ## Get Meeting Events
 
-**_<font color='red'>Note: This call is not yet available in the [Mconf Network](http://mconf.org/m/about/network)</font>_**
-
 This is a custom API call available only on the Load Balancer.
 
 #### Base URL
@@ -302,7 +300,7 @@ No parameters are required, but the following parameters are accepted:
 | `createdAt` | Optional | Date | Return only meetings created on this day or later. Use the format `YYYY-MM-DD` (year-month-day). |
 | `endedAt` | Optional | Date | Return only meetings that ended on this day or before it. Meetings that are happening right now will not be returned. Use the format `YYYY-MM-DD` (year-month-day). |
 | `users` | Optional | Number | Return only meetings that had at least this number of users (default: 1). |
-| `limit` | Optional | Number | Limit the number of results (default: 50). |
+| `limit` | Optional | Number | Limit the number of results (default: 50; maximum: 100). |
 
 #### Tags in the response
 
@@ -323,6 +321,7 @@ Tags inside `<users>`:
 | role | string | The role of the user in the meeting, one of the options: `attendee`, `moderator`. |
 | createdAt | timestamp | The timestamp for when the user joined the meeting (when the `join` call was performed).  |
 
+Note: This call might return several `<user>` blocks for the same person in case that person joined the meeting several times. Each `<user>` block correspond to a `join` call, and will have a different `createdAt` than the other blocks for the same user.
 
 #### Possible failure responses
 
@@ -331,6 +330,37 @@ Tags inside `<users>`:
 * Invalid parameter (see an example in [this section](#wiki-standard-error-responses))
 
 
+## Config XML
+
+Calls to set the `config.xml` in a web conference server are calls from Mconf-Live/BigBlueButton that are also implemented in the LB. There are a few differences in these calls when made to the LB that you should be aware of.
+
+#### Base URL
+
+`/bigbluebutton/api/getDefaultConfigXML`
+
+`/bigbluebutton/api/setConfigXML`
+
+#### getDefaultConfigXML
+
+Will return the default `config.xml` file that can be used to customize any of the servers connected to the LB.
+
+##### Differences from Mconf-Live/BigBlueButton
+
+In the XML in the response, all URLs will be relative to the LB. So the response might include a tag like the one below:
+
+```xml
+<skinning enabled="true" url="http://lb.mconf.org/client/branding/css/BBBDefault.css.swf"/>
+```
+
+You can see the URL pointing to `http://lb.mconf.org/client/branding/css/BBBDefault.css.swf`, even though this URL works only in Mconf-Live/BigBlueButton servers and will return an error if you try to access it in the LB. But this is not wrong. The LB will automatically adjust the XML back to the correct URLs on `setConfigXML`.
+
+#### setConfigXML
+
+Will set a `config.xml` in the server that is holding the target meeting.
+
+##### Differences from Mconf-Live/BigBlueButton
+
+The LB expects to receive a `config.xml` where all URLs point to the address of the LB, not to the address of the target web conference server! Just like the `config.xml` returned by the LB on `getDefaultConfigXML`. It will then automatically adjust the URLs to the target server.
 
 
 
@@ -408,9 +438,6 @@ This section contains examples of some standard error responses returned by the 
 
 ## Current limitations
 
-Almost all of the features available in the latest API of BigBlueButton/Mconf-Live are supported by the LB. See below the list of things that are not yet implemented in the LB:
+There's currently no knowledge of anything from in the API of Mconf-Live/BigBlueButton that is not available in the API of the Load Balancer :thumbsup:
 
-* The `getConfigXML` API call. This is new in BigBlueButton 0.81 and was not yet implemented in the load balancer. 
-* The `setDefaultConfigXML` API call. This is new in BigBlueButton 0.81 and was not yet implemented in the load balancer. 
-
-If you happen to try anything besides the items above that is available in the API of Mconf-Live/BigBlueButton and it's not working on the LB, please contact us.
+If you happen to come across anything missing in the API of the LB, please contact us.
