@@ -265,6 +265,18 @@ http://yourserver.com/bigbluebutton/api/getMeetingEvents?createdAt=2014-01-10&cr
           <createdAt>1391035535000</createdAt>
         </user>
       </users>
+      <query>
+        <attendeePW>ap</attendeePW>
+        <meetingID>random-789</meetingID>
+        <meta_community>English Class 2</meta_community>
+        <meta_origin>myserver</meta_origin>
+        <meta_room_id>123</meta_room_id>
+        <moderatorPW>mp</moderatorPW>
+        <name>random-789</name>
+        <record>false</record>
+        <voiceBridge>75842</voiceBridge>
+        <welcome><br>Welcome to <b>%%CONFNAME%%</b>!</welcome>
+      </query>
     </event>
     <event> <!-- a meeting that had no participants -->
       <meetingID>random-123</meetingID>
@@ -276,6 +288,9 @@ http://yourserver.com/bigbluebutton/api/getMeetingEvents?createdAt=2014-01-10&cr
         <url>http://server2.mconf.org</url>
       </server>
       <users />
+      <query>
+        <meetingID>random-123</meetingID>
+      </query>
     </event>
   </events>
 <response>
@@ -312,6 +327,7 @@ No parameters are required, but the following parameters are accepted:
 | endedAt | timestamp | The timestamp for when the meeting ended. |
 | server | - | A tag with nested tags that describe the server in which the meeting happened. Contains the tags: `name`: a string that identifies the server in the Load Balancer; `url`: the base URL of the server. |
 | users | - | A list of all the users that participated in the meeting. See details in the table below. |
+| query | - | A list of all the parameters passed to the `create` call when this meeting was created. Used specially to get additional metadata that was passed to the `create` call. |
 
 Tags inside `<users>`:
 
