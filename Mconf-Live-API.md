@@ -13,6 +13,8 @@ Response:
 | Added  | `participantCount` (within `<meeting>`) | Always | Number | Number of *participants* in a meeting. It's the same `participantCount` returned in `getMeetingInfo`. |
 | Added | `listenerCount` (within `<meeting>`) | Always | Number | Number of participants *in the audio conference* of a meeting. It's the same `listenerCount` returned in `getMeetingInfo`. |
 | Added | `videoCount` (within `<meeting>`) | Always | Number | Number of participants *sharing video* in a meeting. |
+| Added | `voiceBridge` (within `<meeting>`) | Always | Number | The voice bridge configured when the meeting was created (param `voiceBridge`). |
+| Added | `dialNumber` (within `<meeting>`) | Always | String | The dial number configured when the meeting was created (param `dialNumber`). |
 
 Example Response:
 
@@ -31,6 +33,8 @@ Example Response:
          <participantCount>3</participantCount> <!-- Added -->
          <listenerCount>3</listenerCount> <!-- Added -->
          <videoCount>2</videoCount> <!-- Added -->
+         <voiceBridge>71468</voiceBridge> <!-- Added -->
+         <dialNumber>613-555-1234</dialNumber> <!-- Added -->
       </meeting>
    </meetings>
 </response>
