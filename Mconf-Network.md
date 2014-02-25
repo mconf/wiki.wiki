@@ -45,6 +45,7 @@ Since the hostname + domain will identify the server on the Mconf Chef Server, i
 HOSTNAME=mconf1.ufrgs.br
 sudo hostname "$HOSTNAME"
 echo "$HOSTNAME" | sudo tee /etc/hostname
+sudo sed -i "/127.0.0.2/d" /etc/hosts
 echo -e "127.0.0.2 `hostname` `hostname -s`" | sudo tee -a /etc/hosts
 ```
 
@@ -63,9 +64,17 @@ sudo update-locale LANG=en_US.UTF-8
 Then insert the following lines at the end of `~/.bashrc` and `~/.profile`:
 
 ```
-echo 'export LC_ALL=en_US.UTF-8' | tee -a ~/.profile | tee -a ~/.bashrc
-echo 'export LANG=en_US.UTF-8' | tee -a ~/.profile | tee -a ~/.bashrc
-echo 'export LANGUAGE=en_US.UTF-8' | tee -a ~/.profile | tee -a ~/.bashrc
+cd
+files=( ".profile" ".bashrc" )
+properties=( "LC_ALL" "LANG" "LANGUAGE" )
+ 
+for file in "${files[@]}"; do
+    touch $file
+    for property in "${properties[@]}"; do   
+        sed -i "/export $property=/d" $file
+        echo "export $property=en_US.UTF-8" | tee -a $file
+    done
+done
 ```
 
 **Reboot the server before continue.**
@@ -122,11 +131,18 @@ fi
 sudo apt-get -y purge ".*ruby.*" > /dev/null 2>&1
 
 set -e
-
+ 
 sudo apt-get update
 sudo apt-get -y install wget
-
-wget http://dev.mconf.org/apt-repo/files/ruby1.9.2_1.9.2-p290-1_amd64.deb
+ 
+if [ `arch` == "x86_64" ]; then
+  KERNEL_ARCH="amd64"
+else
+  KERNEL_ARCH="i386"
+fi
+UBUNTU_VERSION=`lsb_release -cs`
+ 
+wget -N http://dev.mconf.org/apt-repo/files/$KERNEL_ARCH/$UBUNTU_VERSION/ruby1.9.2_1.9.2-p290-1_amd64.deb
 set +e
 sudo dpkg -i ruby1.9.2_1.9.2-p290-1_amd64.deb
 rm ruby1.9.2_1.9.2-p290-1_amd64.deb
@@ -144,7 +160,6 @@ cd ~/
 sudo apt-get -y install build-essential ntp
 sudo gem install chef --version '= 11.6.0' --no-ri --no-rdoc
 
-# http://www.thelinuxdaily.com/2010/05/echo-or-cat-multiple-lines-or-paragraph-of-text-from-within-a-shell-script/
 cat > client.rb << EOF
 chef_server_url  "http://chef.mconf.org:4000"
 EOF
