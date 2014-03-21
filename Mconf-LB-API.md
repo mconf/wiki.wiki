@@ -156,6 +156,7 @@ http://yourserver.com/bigbluebutton/api/getServers?checksum=146ad52c5c82b4d948b6
       <name>server1.org</name>
       <address>server1.org</address>
       <url>http://server1.org</url>
+      <apiUrl>http://server1.org/bigbluebutton/api</apiUrl>
       <status>2</status>
       <disableState>2</disableState>
       <geoloc>
@@ -206,7 +207,8 @@ Tags in the response:
 |:----------:|:---------:|:-----:|
 | name | string | The string used to identify this server in the Load Balancer |
 | address | string | The IP or domain of the server |
-| url | string | The entire URL of the server, including protocol and port (if not a default port) |
+| url | string | The full URL of the server, including protocol and port (if not a default port) |
+| apiUrl | string | The full URL of the server including the API path. The URL that should be used to call API methods in this server. |
 | status | integer | The status of the server in the monitoring system. Can be: `0` undefined; `1` pending (a request is being made); `2` up (the server is up and running); `3` down (the server is down); `4` unreachable (the server is unreachable). These statuses are based on [the statuses of hosts on nagios](http://nagios.sourceforge.net/docs/3_0/hostchecks.html). |
 | disableState | boolean | The flag that controls whether the server is `0` forcibly enabled; `1` forcibly disabled; or `3` in automatic mode. Automatic mode means that the server will be automatically disabled if its monitoring information are indicating the load balancer to disable it (according to rules specified in the load balancer). For example, if the CPU load is higher than ~70% or if the server is not responding at all. The other modes are used by admins to forcibly enable or disable a server, ignoring the status of the services. |
 | geoloc | - | A tag with nested tags including information about the geographic location of the server. This location is acquired from [GeoIP](http://www.maxmind.com/en/geolocation_landing) using the server's address. *Any* of its nested tags can be empty. The available tags are shown in the example above. |
