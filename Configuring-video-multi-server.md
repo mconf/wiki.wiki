@@ -1,22 +1,6 @@
-`chmod 777 installbbb.sh
-
-./installbbb.sh`
-
-`
-chmod 777 installbbb.sh
-./installbbb.sh
-`
-
-`chmod 777 installbbb.sh
-./installbbb.sh
-`
-
 `chmod 777 installbbb.sh`
 
 `./installbbb.sh`
-
-(({chmod 777 installbbb.sh}))
-(({./installbbb.sh}))
 
 
 Welcome to the configuration guide to our multi server version.
