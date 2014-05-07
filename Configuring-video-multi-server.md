@@ -56,126 +56,70 @@ https://code.google.com/p/bigbluebutton/wiki/InstallationUbuntu
 You can also put this in a shell script file called installbbb.sh
 
 `set -x`
-
 `sudo apt-get -y install language-pack-en`
-
 `sudo update-locale LANG=en_US.UTF-8`
-
 `sudo apt-get -y install git-core ant openjdk-6-jdk `
-
 `sudo apt-get -y install wget`
-
 `sudo apt-get -y install ant`
-
 `sudo apt-get -y install maven2`
-
 `sudo apt-get -y install unzip`
-
 `wget http://ubuntu.bigbluebutton.org/bigbluebutton.asc -O- | sudo apt-key add -`
 `echo "deb http://ubuntu.bigbluebutton.org/lucid_dev_081/ bigbluebutton-lucid main" | sudo tee /etc/apt/sources.list.d/bigbluebutton.list`
-
 `echo "deb http://us.archive.ubuntu.com/ubuntu/ lucid multiverse" | sudo tee -a /etc/apt/sources.list`
-
 `sudo apt-get -y update`
-
 `sudo apt-get dist-upgrade`
-
 `wget http://bigbluebutton.googlecode.com/files/openoffice.org_1.0.4_all.deb`
-
 `sudo dpkg -i openoffice.org_1.0.4_all.deb`
-
 `sudo apt-get -y install python-software-properties`
-
 `sudo apt-add-repository ppa:libreoffice/libreoffice-4-0`
-
 `sudo apt-get -y update`
-
 `sudo apt-get -y install libreoffice-common`
-
 `sudo apt-get -y install libreoffice`
-
 `wget https://bigbluebutton.googlecode.com/files/ruby1.9.2_1.9.2-p290-1_amd64.deb`
-
 `sudo dpkg -i ruby1.9.2_1.9.2-p290-1_amd64.deb`
-
 `sudo apt-get -y install -f`
-
 `sudo update-alternatives --install /usr/bin/ruby ruby /usr/bin/ruby1.9.2 500 \`
-
                          `--slave /usr/bin/ri ri /usr/bin/ri1.9.2 \`
-
                          `--slave /usr/bin/irb irb /usr/bin/irb1.9.2 \`
-
                          `--slave /usr/bin/erb erb /usr/bin/erb1.9.2 \`
-
                          `--slave /usr/bin/rdoc rdoc /usr/bin/rdoc1.9.2`
-
 `sudo update-alternatives --install /usr/bin/gem gem /usr/bin/gem1.9.2 500`
-
 `sudo gem install hello`
-
 `echo "`
-
 `sudo apt-get -y install build-essential git-core checkinstall yasm texi2html libvorbis-dev libx11-dev libxfixes-dev zlib1g-dev pkg-config`
-
 `LIBVPX_VERSION=1.2.0`
-
 `FFMPEG_VERSION=2.0.1`
-
 `if [ ! -d \"/usr/local/src/libvpx-\${LIBVPX_VERSION}\" ]; then`
-
   `cd /usr/local/src`
-
   `sudo git clone http://git.chromium.org/webm/libvpx.git \"libvpx-\${LIBVPX_VERSION}\"`
-
   `cd \"libvpx-\${LIBVPX_VERSION}\"`
-
   `sudo git checkout \"v\${LIBVPX_VERSION}\"`
-
   `sudo ./configure`
-
   `sudo make`
-
   `sudo checkinstall --pkgname=libvpx --pkgversion=\"\${LIBVPX_VERSION}\" --backup=no --deldoc=yes --default`
-
 `fi`
 
 `if [ ! -d \"/usr/local/src/ffmpeg-\${FFMPEG_VERSION}\" ]; then`
-
   `cd /usr/local/src`
-
   `sudo wget \"http://ffmpeg.org/releases/ffmpeg-\${FFMPEG_VERSION}.tar.bz2\"`
-
   `sudo tar -xjf \"ffmpeg-\${FFMPEG_VERSION}.tar.bz2\"`
-
   `cd \"ffmpeg-\${FFMPEG_VERSION}\"`
-
   `sudo ./configure --enable-version3 --enable-postproc --enable-libvorbis --enable-libvpx`
-
   `sudo make`
-
   `sudo checkinstall --pkgname=ffmpeg --pkgversion=\"5:\${FFMPEG_VERSION}\" --backup=no --deldoc=yes --default`
-
 `fi`
 
 `" > install-ffmpeg.sh `
-
 `chmod +x install-ffmpeg.sh`
-
 `./install-ffmpeg.sh`
-
 `sudo apt-get -y install bigbluebutton`
-
 `sudo apt-get -y install bbb-demo`
-
 `sudo bbb-conf --clean`
-
 `sudo bbb-conf --check`
 
 Then change permissions and run:
 
 `chmod 777 installbbb.sh`
-
 `./installbbb.sh`
 
 When it is done lets jump to the setup environment, which is based in the following document with some modifications.
