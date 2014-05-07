@@ -121,7 +121,6 @@ Then change permissions and run:
 
 `
 chmod 777 installbbb.sh
-
 ./installbbb.sh
 `
 
