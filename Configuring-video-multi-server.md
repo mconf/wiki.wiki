@@ -119,8 +119,10 @@ You can also put this in a shell script file called installbbb.sh
 
 Then change permissions and run:
 
-`chmod 777 installbbb.sh`
-`./installbbb.sh`
+`
+chmod 777 installbbb.sh
+./installbbb.sh
+`
 
 When it is done lets jump to the setup environment, which is based in the following document with some modifications.
 
