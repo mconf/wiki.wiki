@@ -224,8 +224,17 @@ Then change permissions and run:
 chmod 777 setupbbb.sh
 ./setupbbb.sh
 ```
-
 If all is correct we have a BigBlueButton server with a development environment.
+
+Now we built the bbb-video component which containt the modifications for the multi server video works.
+
+```bash
+sudo service red5 stop
+sudo chmod -R 777 /usr/share/red5/webapps
+cd /home/ubuntu/dev/bigbluebutton/bbb-video/
+gradle resolveDeps
+gradle clean war deploy
+```
 
 Now we close the container, for that we logout the ssh window:
 
@@ -233,7 +242,7 @@ Now we close the container, for that we logout the ssh window:
 logout
 ```
 
-And then we finally close the container:
+And then we finally close the container running this commando from the host machine:
 
 ```bash
 sudo lxc-stop -n CNBBB1
@@ -246,7 +255,7 @@ sudo lxc-clone -o CNBBB1 -n CNBBB2
 ```
 
 It may take a while.
-Log in the clone
+Log in the new clone
 
 ```bash
 sudo lxc-start -n CNBBB2
@@ -273,15 +282,32 @@ ant
 sudo bbb-conf --clean
 ```
 
-## Falta o build do bbb-video e rodar
+Repeat this process for as many clones you want to create.
 
+Now we can run our multi server version of BigBlueButton.
 
+In this demonstration we will use three BigBlueButton servers
 
+First open three terminal windows, then we start each one of them:
 
+```bash
+sudo lxc-start -n CNBBB1
+sudo lxc-start -n CNBBB2
+sudo lxc-start -n CNBBB3
+```
 
+Now, with your browser, just open a session in the address of one of them to start a session, then just go joining the same session with other machines. The Load Balancer should do the job of distributing the video connections among the servers.
 
+We can also to run the debug on one of them.
 
+```bash
+sudo chmod -R 777 /usr/share/red5/webapps
+cd /usr/share/red5
+sudo -u red5 ./red5-shutdown.sh
+sudo -u red5 ./red5.sh | tee /home/ubuntu/log.txt
+```
 
+This command besides run BigBlueButton servers still creates a log file in the home folder to analize the results.
 
 
 
