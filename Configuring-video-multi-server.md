@@ -1,4 +1,4 @@
-Welcome to the configuration guide to our multi server version.
+Welcome to the configuration guide to our multi server version of BigBlueButton.
 
 This guide is strongly based in this documents 
 
