@@ -341,7 +341,7 @@ java -jar ~/jarjar-1.4.jar process ~/rules.txt red5-server-1.0.2-RELEASE.jar red
 Now copy this bbb-video folder
 
 ```bash
-cp red5-server-1.0.2-RC4-MOD.jar ~/dev/bigbluebutton/bbb-video/lib
+cp red5-server-1.0.2-RELEASE-MOD.jar ~/dev/bigbluebutton/bbb-video/lib
 ```
 
 Now we built the bbb-video component which containt the modifications for the multi server video works.
