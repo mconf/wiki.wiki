@@ -226,6 +226,100 @@ chmod 777 setupbbb.sh
 ```
 If all is correct we have a BigBlueButton server with a development environment.
 
+Installing costomized Red5 Client and Red5 Server
+
+Go to home folder and download jajar, to make a build custom distribution:
+
+```bash
+cd ~
+wget https://jarjar.googlecode.com/files/jarjar-1.4.jar
+```bash
+
+You can learn more about jarjar on:
+https://code.google.com/p/jarjar/
+
+Create a rules file to make a with Mconf's libs:
+
+```bash
+echo "
+rule org.red5.server.** com.mconf.red5.server.@1
+rule org.red5.spring.** com.mconf.red5.spring.@1
+rule org.red5.logging.** com.mconf.red5.logging.@1
+rule org.red5.classloading.** com.mconf.red5.classloading.@1
+rule org.red5.client.** com.mconf.red5.client.@1
+rule org.red5.proxy.** com.mconf.red5.proxy.@1
+" > rules.txt 
+```
+
+Now we go to dev folder to clone Red5 Cliente source code.
+
+```bash
+cd ~/dev
+git clone https://github.com/Red5/red5-client.git
+cd red5-client
+```
+
+Modify this line of pom.xml file from:
+<version>1.0.2</version>
+to:
+<version>1.0.2-RC1</version>
+
+You can now build Red5 Client using the following commands:
+
+```bash
+mvn clean
+mvn -Dmaven.test.skip=true -Dclassifier=bootstrap install
+mvn dependency:copy-dependencies
+mvn -Dmaven.test.skip=true -Dclassifier=bootstrap package
+```
+
+Go to target folder and run jarjar to create a custom build:
+
+```bash
+cd target
+java -jar ~/jarjar-1.4.jar process ~/rules.txt red5-client-1.0.2-RC1.jar red5-client-1.0.2-RC1-MOD.jar 
+```
+
+Now copy this bbb-video folder
+
+```bash
+cp red5-client-1.0.2-RC1-MOD.jar ~/dev/bigbluebutton/bbb-video/lib
+```
+
+Then we make the same thing with Red5 Server:
+
+```bash
+cd ~/dev
+git clone https://github.com/Red5/red5-server.git
+cd red5-server
+```
+
+modify this line of pom.xml file from:
+<version>1.0.2</version>
+to:
+<version>1.0.2-RC4</version>
+
+You can now build Red5 Server using the following commands:
+
+```bash
+mvn clean
+mvn -Dmaven.test.skip=true -Dclassifier=bootstrap install
+mvn dependency:copy-dependencies
+mvn -Dmaven.test.skip=true -Dclassifier=bootstrap package
+```
+
+Go to target folder and run jarjar to create a custom build:
+
+```bash
+cd target
+java -jar jarjar-1.4.jar process rules.txt red5-server-1.0.2-RC4.jar red5-server-1.0.2-RC4-MOD.jar 
+```
+Now copy this bbb-video folder
+
+```bash
+cp red5-server-1.0.2-RC4-MOD.jar ~/dev/bigbluebutton/bbb-video/lib
+```
+
 Now we built the bbb-video component which containt the modifications for the multi server video works.
 
 ```bash
@@ -308,7 +402,3 @@ sudo -u red5 ./red5.sh | tee /home/ubuntu/log.txt
 ```
 
 This command besides run BigBlueButton servers still creates a log file in the home folder to analize the results.
-
-
-
-
