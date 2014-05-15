@@ -143,7 +143,7 @@ https://code.google.com/p/bigbluebutton/wiki/Developing
 The modification is instead of cloning the BigBlueButton we will use our branch multivideo of mconf.
 
 ```bash
-git clone -b multivideo https://git@github.com/username/https://github.com/mconf/bigbluebutton.git
+git clone -b multivideo https://github.com/mconf/bigbluebutton.git
 ```
 
 You can also put this in a shell script file called setupbbb.sh
