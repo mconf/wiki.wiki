@@ -1,4 +1,4 @@
-Welcome to the configuration guide to our Multi Server Video version of BigBlueButton.
+Welcome to the configuration guide to our Video Multi Server version of BigBlueButton.
 
 This guide is strongly based in this documents 
 
