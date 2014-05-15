@@ -336,7 +336,7 @@ Go to target folder and run jarjar to create a custom build:
 
 ```bash
 cd target
-java -jar jarjar-1.4.jar process rules.txt red5-server-1.0.2-RC4.jar red5-server-1.0.2-RC4-MOD.jar 
+java -jar ~/jarjar-1.4.jar process ~/rules.txt red5-server-1.0.2-RELEASE.jar red5-server-1.0.2-RELEASE-MOD.jar
 ```
 Now copy this bbb-video folder
 
