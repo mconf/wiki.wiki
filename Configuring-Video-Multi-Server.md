@@ -257,7 +257,7 @@ Go to home folder and download jajar, to make a build custom distribution:
 ```bash
 cd ~
 wget https://jarjar.googlecode.com/files/jarjar-1.4.jar
-```bash
+```
 
 You can learn more about jarjar on:
 https://code.google.com/p/jarjar/
