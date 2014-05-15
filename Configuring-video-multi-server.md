@@ -5,18 +5,32 @@ This guide is strongly based in this documents
 https://code.google.com/p/bigbluebutton/wiki/InstallationUbuntu
 https://code.google.com/p/bigbluebutton/wiki/Developing
 
+## Before you begin
+
+
 First thing you need to rest assured is that your machine matches this requirements:
 
-64-bits processor machine 
-4 GB of memory (8 GB is better)
-Quad-core 2.6 GHZ CPU (or faster)
-Ports 80, 1935, 9123 accessible
-Port 80 is not used by another application
-500G of free disk space (or more) for recordings
-100 Mbits/sec bandwidth (upstream and downstream)
+64-bits processor machine.
+
+4 GB of memory (8 GB is better).
+
+Quad-core 2.6 GHZ CPU (or faster).
+
+Ports 80, 1935, 9123 accessible.
+
+Port 80 is not used by another application.
+
+500G of free disk space (or more) for recordings.
+
+100 Mbits/sec bandwidth (upstream and downstream).
+
+
+## Setting up Linux Containers
+
 
 For our purposes, we will use Linux Containers (lxc) instead of any sort of virtual machine.
 
+For more information about it go to:
 https://linuxcontainers.org/
 
 You do not need any special version of Ubuntu, only it must be a 64 bit version. This guide was created and tested with ubuntu 12.04.4 LTS (Precise Pangolin)
@@ -56,8 +70,11 @@ Since there is a problem with terminal window when using lxc when typing command
 ```bash
 ssh ubuntu@10.0.3.xxx
 ```
-
 Where xxx is the sufix you recieved in the previous ifconfig command.
+
+
+## Installing BigBlueButton
+
 
 Now we follow this guide:
 
@@ -136,17 +153,21 @@ chmod 777 installbbb.sh
 ./installbbb.sh
 ```
 
+
+## Setup Development Environment 
+
+
 When it is done lets jump to the setup environment, which is based in the following document with some modifications.
 
 https://code.google.com/p/bigbluebutton/wiki/Developing
 
-The modification is instead of cloning the BigBlueButton we will use our branch multivideo of mconf.
+The modification is instead of cloning the BigBlueButton we will use our branch multivideo of Mconf.
 
 ```bash
 git clone -b multivideo https://github.com/mconf/bigbluebutton.git
 ```
 
-You can also put this in a shell script file called setupbbb.sh
+You can also put this in a shell script file called setupbbb.sh.
 
 ```bash
 set -x
@@ -226,7 +247,9 @@ chmod 777 setupbbb.sh
 ```
 If all is correct we have a BigBlueButton server with a development environment.
 
-Installing costomized Red5 Client and Red5 Server
+
+## Installing Customized Red5 Client and Red5 Server
+
 
 Go to home folder and download jajar, to make a build custom distribution:
 
@@ -336,6 +359,10 @@ Now we close the container, for that we logout the ssh window:
 logout
 ```
 
+
+## Clonning Containers
+
+
 And then we finally close the container running this commando from the host machine:
 
 ```bash
@@ -378,6 +405,10 @@ sudo bbb-conf --clean
 
 Repeat this process for as many clones you want to create.
 
+
+## Running Multiple Servers for Testing
+
+
 Now we can run our multi server version of BigBlueButton.
 
 In this demonstration we will use three BigBlueButton servers
@@ -390,7 +421,7 @@ sudo lxc-start -n CNBBB2
 sudo lxc-start -n CNBBB3
 ```
 
-Now, with your browser, just open a session in the address of one of them to start a session, then just go joining the same session with other machines. The Load Balancer should do the job of distributing the video connections among the servers.
+Now, with your browser, just open a session in the address of one of them to start a session. You just need to enter as URL the IP address of the machine where you want the session, then just go joining the same session with other machines. The Load Balancer should do the job of distributing the video connections among the servers.
 
 We can also to run the debug on one of them.
 
