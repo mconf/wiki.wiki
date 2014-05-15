@@ -326,7 +326,7 @@ cd red5-server
 
 modify this line of pom.xml file from:
 
-\<version>1.0.2\</version>
+\<version>1.0.3-SNAPSHOT\</version>
 
 to:
 
