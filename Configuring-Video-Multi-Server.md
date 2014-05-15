@@ -283,10 +283,16 @@ git clone https://github.com/Red5/red5-client.git
 cd red5-client
 ```
 
+The commit version we are using is: **_ad98b0b681_**
+
 Modify this line of pom.xml file from:
-<version>1.0.2</version>
+
+\<version>1.0.2\</version>
+
 to:
-<version>1.0.2-RC1</version>
+
+\<version>1.0.2-RC2\</version>
+
 
 You can now build Red5 Client using the following commands:
 
@@ -301,13 +307,13 @@ Go to target folder and run jarjar to create a custom build:
 
 ```bash
 cd target
-java -jar ~/jarjar-1.4.jar process ~/rules.txt red5-client-1.0.2-RC1.jar red5-client-1.0.2-RC1-MOD.jar 
+java -jar ~/jarjar-1.4.jar process ~/rules.txt red5-client-1.0.2-RC2.jar red5-client-1.0.2-RC2-MOD.jar 
 ```
 
 Now copy this bbb-video folder
 
 ```bash
-cp red5-client-1.0.2-RC1-MOD.jar ~/dev/bigbluebutton/bbb-video/lib
+cp red5-client-1.0.2-RC2-MOD.jar ~/dev/bigbluebutton/bbb-video/lib
 ```
 
 Then we make the same thing with Red5 Server:
@@ -319,9 +325,14 @@ cd red5-server
 ```
 
 modify this line of pom.xml file from:
-<version>1.0.2</version>
+
+\<version>1.0.2\</version>
+
 to:
-<version>1.0.2-RC4</version>
+
+\<version>1.0.2-RELEASE\</version>
+
+The commit version we are using is: **_82c2b69f67_**
 
 You can now build Red5 Server using the following commands:
 
