@@ -15,8 +15,8 @@ To read how to install Mconf-Live and join the Global Network, see the [[Mconf G
 * New video dock without the internal MDI windows
 * Video parametrization is now done by profiles defined in an XML file
 
-### mconf-live0.5.1 (?)
-* New parametrization on config.xml to add a background on the main canvas, a custom copyright message and a logo in the top left corner
+### mconf-live0.5.1 (March 5th 2014)
+* New parametrization on config.xml to add a background image on the main canvas, a custom copyright message and a logo in the top left corner
 
 ### mconf-live0.5.0 (January 13th 2014)
 * Support for audio WebRTC on Google Chrome
