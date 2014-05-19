@@ -162,10 +162,10 @@ When it is done lets jump to the setup environment, which is based in the follow
 
 https://code.google.com/p/bigbluebutton/wiki/Developing
 
-The modification is instead of cloning the BigBlueButton we will use our branch multivideo of Mconf.
+The modification is instead of cloning the BigBlueButton we will use Mconf's fork.
 
 ```bash
-git clone -b multivideo https://github.com/mconf/bigbluebutton.git
+git clone https://github.com/mconf/bigbluebutton.git
 ```
 
 You can also put this in a shell script file called setupbbb.sh.
@@ -212,7 +212,7 @@ source ~/.profile
 sudo apt-get -y update
 sudo apt-get dist-upgrade
 cd ~/dev
-git clone -b multivideo https://git@github.com/username/https://github.com/mconf/bigbluebutton.git
+git clone https://git@github.com/username/https://github.com/mconf/bigbluebutton.git
 cd ~/dev/bigbluebutton
 cp bigbluebutton-client/resources/config.xml.template bigbluebutton-client/src/conf/config.xml
 MACHINE_IP="$(ifconfig | grep -A 1 'eth0' | tail -1 | cut -d ':' -f 2 | cut -d ' ' -f 1)"
