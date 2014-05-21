@@ -6,6 +6,7 @@ Welcome to the configuration guide to our Video Multi Server version of BigBlueB
 First we clone the BigBlueButton Mconf’s fork multivideo branch.
 
 ```bash
+cd ~/dev
 git clone -b multivideo https://github.com/mconf/bigbluebutton.git
 ```
 
