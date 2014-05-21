@@ -3,6 +3,11 @@ Welcome to the configuration guide to our Video Multi Server version of BigBlueB
 
 ## Installing Customized Red5 Client and Red5 Server
 
+First we clone the BigBlueButton Mconf’s fork multivideo branch.
+
+```bash
+git clone -b multivideo https://github.com/mconf/bigbluebutton.git
+```
 
 Go to home folder and download jajar, to make a build custom distribution:
 
