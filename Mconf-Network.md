@@ -162,6 +162,7 @@ sudo update-alternatives --install /usr/bin/gem gem /usr/bin/gem1.9.2 500
 cd ~/
 
 sudo apt-get -y install build-essential ntp
+sudo gem install mime-types --version '= 1.16' --no-ri --no-rdoc
 sudo gem install chef --version '= 11.6.0' --no-ri --no-rdoc
 
 cat > client.rb << EOF
