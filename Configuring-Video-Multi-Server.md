@@ -88,7 +88,7 @@ modify this line of pom.xml file from:
 
 to:
 
-\<version>1.0.2-RELEASE\</version>
+\<version>1.0.2-RC4\</version>
 
 The commit version we are using is: **_82c2b69f67_**
 
@@ -105,12 +105,12 @@ Go to target folder and run jarjar to create a custom build:
 
 ```bash
 cd target
-java -jar ~/jarjar-1.4.jar process ~/rules.txt red5-server-1.0.2-RELEASE.jar red5-server-1.0.2-RELEASE-MOD.jar
+java -jar ~/jarjar-1.4.jar process ~/rules.txt red5-server-1.0.2-RC4.jar red5-server-1.0.2-RC4-MOD.jar
 ```
 Now copy this bbb-video folder
 
 ```bash
-cp red5-server-1.0.2-RELEASE-MOD.jar ~/dev/bigbluebutton/bbb-video/lib
+cp red5-server-1.0.2-RC4-MOD.jar ~/dev/bigbluebutton/bbb-video/lib
 ```
 
 Now we built the bbb-video component which containt the modifications for the multi server video works.
