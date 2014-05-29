@@ -56,9 +56,9 @@ You can now build Red5 Client using the following commands:
 
 ```bash
 mvn clean
-mvn -Dmaven.test.skip=true -Dclassifier=bootstrap install
+mvn -Dmaven.test.skip=true install
 mvn dependency:copy-dependencies
-mvn -Dmaven.test.skip=true -Dclassifier=bootstrap package
+mvn -Dmaven.test.skip=true -Dmaven.buildNumber.doUpdate=false package
 ```
 
 Go to target folder and run jarjar to create a custom build:
