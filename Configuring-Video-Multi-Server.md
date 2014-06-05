@@ -167,7 +167,7 @@ sudo bbb-conf --setip 10.0.3.yyy
 Finally build the client
 
 ```bash
-cd ~/dev/bigbluebutton/bigbluebutton-client`
+cd ~/dev/bigbluebutton/bigbluebutton-client
 ant locales
 ant
 sudo bbb-conf --clean
