@@ -164,10 +164,16 @@ Then we use:
 sudo bbb-conf --setip 10.0.3.yyy
 ```
 
-Finally build the client
+It's also necessary to change some IP references to make the client to work:
 
 ```bash
 cd ~/dev/bigbluebutton/bigbluebutton-client
+grep -rl "10.0.3.OLD" * | xargs sed -i 's/10.0.3.OLD/10.0.3.NEW/g'
+```
+
+Finally build the client:
+
+```bash
 ant locales
 ant
 sudo bbb-conf --clean
