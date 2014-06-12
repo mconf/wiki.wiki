@@ -84,13 +84,13 @@ cd red5-server
 
 modify this line of pom.xml file from:
 
-\<version>1.0.3-SNAPSHOT\</version>
+\<version>1.0.2-M2\</version>
 
 to:
 
 \<version>1.0.2-RC4\</version>
 
-The commit version we are using is: **_82c2b69f67_**
+The commit version we are using is: **_16162e821b_**
 
 You can now build Red5 Server using the following commands:
 
