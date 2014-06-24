@@ -10,6 +10,12 @@ cd ~/dev
 git clone -b multivideo https://github.com/mconf/bigbluebutton.git
 ```
 
+If you already have the source cloned, you can move to the branch:
+
+```bash
+git checkout multivideo
+```
+
 Go to home folder and download jajar, to make a build custom distribution:
 
 ```bash
