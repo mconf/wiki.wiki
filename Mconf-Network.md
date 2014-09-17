@@ -16,7 +16,7 @@ First of all, take some time to read about the Mconf Network at http://mconf.org
 
 * You must install it in a **fresh** Ubuntu Server 10.04 LTS **64 bits** installation. It won't work on any other linux distributions or Ubuntu versions;
 * The server must be dedicated to host the Mconf Node (it can be a VPS);
-* The minimum hardware requirements are: 4 cores (real or virtual CPUs), 4GB of RAM memory and 20GB of disk;
+* The minimum hardware requirements are: 4 cores (real or virtual CPUs) (8 is better), 4GB of RAM memory and 40GB of disk;
 * The server must be connected to a high-speed network (at least symmetric 20Mbps is recommended);
 * Be sure that you have opened for external access the ports TCP 80 (HTTP), TCP 9123 (Desktop Sharing), TCP 1935 (RTMP), UDP 5060 (SIP), UDP 16384-32768 (RTP) and TCP/UDP 5000-5001 (Network monitoring);
 * The server must have full access to the Internet (no outgoing firewall) - it means that the server must be able to connect in any port on remote sites;
@@ -32,7 +32,7 @@ If you already have a Mconf node integrated to the Mconf Network and want to sup
 
 * You must install it in a **fresh** Ubuntu Server 10.04 LTS **64 bits** installation. It won't work on any other linux distributions or Ubuntu versions;
 * The server must be dedicated to host the Mconf Node (it can be a VPS);
-* The minimum hardware requirements are: 4 cores (real or virtual CPUs), 4GB of RAM memory and as much disk as you can to host recordings (we recommend at least 500GB). Each hour of recording consume approximately 1GB, including the raw data and the processed format.
+* The minimum hardware requirements are: 4 cores (real or virtual CPUs) (8 is better), 4GB of RAM memory and as much disk as you can to host recordings (we recommend at least 500GB). Each hour of recording consume approximately 1GB, including the raw data and the processed format.
 * The server must be connected to a high-speed network (at least symmetric 20Mbps is recommended);
 * Be sure that you have opened for external access the ports TCP 80 (HTTP);
 * The server must have full access to the Internet (no outgoing firewall) - it means that the server must be able to connect in any port on remote sites;
