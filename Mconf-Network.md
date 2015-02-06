@@ -14,9 +14,9 @@ First of all, take some time to read about the Mconf Network at http://mconf.org
 
 ## Requirements for the Mconf-Live server
 
-* You must install it in a **fresh** Ubuntu Server 10.04 LTS **64 bits** installation. It won't work on any other linux distributions or Ubuntu versions;
+* You must install it in a **fresh** Ubuntu Server 14.04 LTS **64 bits** installation. It won't work on any other linux distributions or Ubuntu versions;
 * The server must be dedicated to host the Mconf Node (it can be a VPS);
-* The minimum hardware requirements are: 4 cores (real or virtual CPUs) (8 is better), 4GB of RAM memory and 40GB of disk;
+* The minimum hardware requirements are: 4 cores (real or virtual CPUs) (8 is better), 4GB of RAM memory and 60GB of disk;
 * The server must be connected to a high-speed network (at least symmetric 20Mbps is recommended);
 * Be sure that you have opened for external access the ports TCP 80 (HTTP), TCP 9123 (Desktop Sharing), TCP 1935 (RTMP), UDP 5060 (SIP), UDP 16384-32768 (RTP), TCP 5066 (WS) and TCP/UDP 5000-5001 (Network monitoring);
 * The server must have full access to the Internet (no outgoing firewall) - it means that the server must be able to connect in any port on remote sites;
@@ -30,7 +30,7 @@ First of all, take some time to read about the Mconf Network at http://mconf.org
 
 If you already have a Mconf node integrated to the Mconf Network and want to support recordings, you will need to setup a recording server following these requirements:
 
-* You must install it in a **fresh** Ubuntu Server 10.04 LTS **64 bits** installation. It won't work on any other linux distributions or Ubuntu versions;
+* You must install it in a **fresh** Ubuntu Server 14.04 LTS **64 bits** installation. It won't work on any other linux distributions or Ubuntu versions;
 * The server must be dedicated to host the Mconf Node (it can be a VPS);
 * The minimum hardware requirements are: 4 cores (real or virtual CPUs) (8 is better), 4GB of RAM memory and as much disk as you can to host recordings (we recommend at least 500GB). Each hour of recording consume approximately 1GB, including the raw data and the processed format.
 * The server must be connected to a high-speed network (at least symmetric 20Mbps is recommended);
@@ -126,55 +126,29 @@ Then copy the script below and paste it in a file named `install-mconf-chef.sh`:
 ```bash
 #!/bin/bash
 
+set -xe
+
 if [ ! -f /etc/chef/validation.pem ]
 then
       echo "No validation key found (/etc/chef/validation.pem), aborting..."
       exit 1
 fi
 
-sudo apt-get -y purge ".*ruby.*" > /dev/null 2>&1
-
-set -e
- 
 sudo apt-get update
-sudo apt-get -y install wget
+sudo apt-get -y install ruby1.9.3 build-essential ntp
+sudo gem install chef --version '= 11.18.0' --no-ri --no-rdoc
  
-if [ `arch` == "x86_64" ]; then
-  KERNEL_ARCH="amd64"
-else
-  KERNEL_ARCH="i386"
-fi
-UBUNTU_VERSION=`lsb_release -cs`
- 
-wget -N http://dev.mconf.org/apt-repo/files/$KERNEL_ARCH/$UBUNTU_VERSION/ruby1.9.2_1.9.2-p290-1_amd64.deb
-set +e
-sudo dpkg -i ruby1.9.2_1.9.2-p290-1_amd64.deb
-rm ruby1.9.2_1.9.2-p290-1_amd64.deb
-set -e
-sudo apt-get -f -y install
-sudo update-alternatives --install /usr/bin/ruby ruby /usr/bin/ruby1.9.2 500 \
-                         --slave /usr/bin/ri ri /usr/bin/ri1.9.2 \
-                         --slave /usr/bin/irb irb /usr/bin/irb1.9.2 \
-                         --slave /usr/bin/erb erb /usr/bin/erb1.9.2 \
-                         --slave /usr/bin/rdoc rdoc /usr/bin/rdoc1.9.2
-sudo update-alternatives --install /usr/bin/gem gem /usr/bin/gem1.9.2 500
-
-cd ~/
-
-sudo apt-get -y install build-essential ntp
-sudo gem install mime-types --version '= 1.16' --no-ri --no-rdoc
-sudo gem install chef --version '= 11.6.0' --no-ri --no-rdoc
-
 cat > client.rb << EOF
-chef_server_url  "http://chef.mconf.org:4000"
+chef_server_url "https://mconf-chef.nuvem.ufrgs.br:443"
 EOF
+sudo mkdir -p /etc/chef/
 sudo mv client.rb /etc/chef/
-
+ 
 cat > first_run.json << EOF
 {
-  "run_list": [ "role[mconf-server]" ]
+"run_list": [ "role[mconf-server]" ]
 }
-EOF
+EOF 
 
 sudo chef-client -j first_run.json
 ```
