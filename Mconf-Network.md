@@ -105,7 +105,7 @@ The first step is to fill the metadata presented below and send it to support AT
 }
 ```
 
- * `server_alias`: the alias for the server that will be presented on the [Mconf Load Balancer](http://lb.mconf.org)
+ * `server_alias`: the alias for the server that will be presented on the [Mconf Load Balancer](http://lb2.mconf.org)
  * `server_url`: the URL for your server, including domain (or IP address, if it doesn't have a name) and port (when different than 80)
  * `server_hostname`: the hostname of the server, that can be checked on `/etc/hostname` - it identifies the server on Chef Server, as explained above
  * `server_location`: the high level location of the server (granularity of "city" is fine)
