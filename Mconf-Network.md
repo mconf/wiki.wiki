@@ -32,7 +32,7 @@ If you already have a Mconf node integrated to the Mconf Network and want to sup
 
 * You must install it in a **fresh** Ubuntu Server 14.04 LTS **64 bits** installation. It won't work on any other linux distributions or Ubuntu versions;
 * The server must be dedicated to host the Mconf Node (it can be a VPS);
-* The minimum hardware requirements are: 4 cores (real or virtual CPUs) (8 is better), 4GB of RAM memory and as much disk as you can to host recordings (we recommend at least 500GB). Each hour of recording consume approximately 1GB, including the raw data and the processed format.
+* The minimum hardware requirements are: 4 cores (real or virtual CPUs) (8 is better), 4GB of RAM memory and as much disk as you can to host recordings (we recommend at least 500GB). Each hour of recording consume approximately 250MB, including the raw data and the processed format.
 * The server must be connected to a high-speed network (at least symmetric 20Mbps is recommended);
 * Be sure that you have opened for external access the ports TCP 80 (HTTP);
 * The server must have full access to the Internet (no outgoing firewall) - it means that the server must be able to connect in any port on remote sites;
