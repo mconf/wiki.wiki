@@ -6,6 +6,12 @@ If you don't intend to join the Mconf Network, [click here to see the steps to i
 
 ## Changelog
 
+### mconf-live0.6.2 (February 5th 2015)
+* Support for all new features introduced on BigBlueButton 0.9.0 Beta ([see the release notes](http://code.google.com/p/bigbluebutton/wiki/ReleaseNotes))
+* Keep the support for the features that were part of the previous release
+* Ability to download the chat
+* Ability to create multiple shared notes windows
+
 ### mconf-live0.5.3 (May 16th 2014)
 * Proper detection of the Java version (needed for desktop sharing)
 * Improved the desktop sharing windows usability
