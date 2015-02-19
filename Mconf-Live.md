@@ -7,7 +7,7 @@ If you don't intend to join the Mconf Network, [click here to see the steps to i
 ## Changelog
 
 ### mconf-live0.6.2 (February 6th 2015)
-* Support for all new features introduced on BigBlueButton 0.9.0 Beta ([see the release notes](http://code.google.com/p/bigbluebutton/wiki/ReleaseNotes))
+* Support for all new features introduced on [BigBlueButton 0.9.0 Beta](https://github.com/bigbluebutton/bigbluebutton/tree/ab9753344aaca7d77aa7c4ab1cf82068a5d4bb7b) ([see the release notes](http://code.google.com/p/bigbluebutton/wiki/ReleaseNotes))
 * Keep the support for the features that were part of the previous release
 * Ability to download the chat
 * Ability to create multiple shared notes windows
