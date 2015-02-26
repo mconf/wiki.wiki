@@ -148,7 +148,7 @@ cat > first_run.json << EOF
 {
 "run_list": [ "role[mconf-server]" ]
 }
-EOF 
+EOF
 
 sudo chef-client -j first_run.json
 ```
