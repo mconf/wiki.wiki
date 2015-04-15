@@ -2,6 +2,8 @@ Our goal with this page is to have a central place where people can easily find 
 
 ## Mconf-Web
 
+&rarr; _These instructions are for Mconf-Web version 0.8, even though some can be adapted to work with the new version of Mconf-Web_.
+
 ### Emails are not being sent
 
 At first you should try to understand how emails are sent in Mconf-Web:
