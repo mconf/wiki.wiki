@@ -119,7 +119,7 @@ mysqladmin -u root -p password "NEW-PASSWORD"
 
 ### OpenSSL::SSL::SSLError
 
-If you see an error similar to the one below in your application's log file, you are probably accessing the application using HTTP but SSL is enabled in your Site model (or the opposite).
+If you see an error similar to the one below in your application's log file, you are probably accessing the application using HTTP but SSL is enabled in your site (or the opposite).
 
 ```bash
 OpenSSL::SSL::SSLError (SSL_connect returned=1 errno=0 state=SSLv2/v3 read server hello A: unknown protocol)
@@ -135,8 +135,16 @@ RAILS_ENV=production bundle exec rails c
 And then run:
 
 ```bash
-Site.current.update_attributes(:ssl=> false) # of 'true' to enable it
+Site.current.update_attributes(:ssl => false)
 ```
+
+If you're seeing this error in a background job (e.g. when trying to send an email), the flag you should set to false is `smtp_use_tls`:
+
+```bash
+Site.current.update_attributes(:smtp_use_tls => false)
+```
+
+Then remember to restart your application and all background jobs to make sure the change is applied.
 
 
 ### Problems related to Capistrano
