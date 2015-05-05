@@ -22,8 +22,8 @@ Example Response:
   <attendeePW>ap</attendeePW>
   <moderatorPW>mp</moderatorPW>
   <createTime>1411067830029</createTime>
-  <voiceBridge>74518</voiceBridge>
-  <dialNumber>613-555-1234</dialNumber>
+  <voiceBridge>74518</voiceBridge> <!-- Added -->
+  <dialNumber>613-555-1234</dialNumber> <!-- Added -->
   <createDate>Thu Sep 18 19:17:10 UTC 2014</createDate>
   <hasUserJoined>true</hasUserJoined>
   <duration>0</duration>
