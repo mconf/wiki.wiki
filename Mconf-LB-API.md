@@ -112,7 +112,7 @@ You can also test it using the [API Mate](http://mconf.github.io/api-mate/).
 
 Using `preferredServer=<server>` as an extra parameter in a `create` call, the caller is able to select a server in which the web conference will be created in spite of the load balancing algorithm. If the entered server is invalid, does not correspond to a server in the load balancer, or corresponds to a server that is disabled, this parameter will be ignored and a server will be selected using the standard load balancing algorithm. Only a single server can be passed at a time.
 
-The identifier for a server is the server's IP or domain name. In the Mconf Network, these identifiers are the names shown [in the dashboard](http://lb.mconf.org/dashboard) (e.g. `rnp-bsb.mconf.org` and `mconf1.ufrgs.br`). To get the list of servers available programmatically, use the API call [`getServers`](#wiki-get-servers)
+The identifier for a server is the server's IP or domain name. In the Mconf Network, these identifiers are the names shown [in the dashboard](http://lb2.mconf.org/dashboard) (e.g. `rnp-bsb.mconf.org` and `mconf1.ufrgs.br`). To get the list of servers available programmatically, use the API call [`getServers`](#wiki-get-servers)
 
 Example call:
 
@@ -121,7 +121,17 @@ http://yourserver.com/bigbluebutton/api/create?name=abc&meetingID=abc&record=fal
 ```
 
 
+#### Passing a voice bridge
 
+Voice bridges are the internal numbers used by the web conference server to identify the channel used to share voice in a meeting. A voice bridge can be passed to the `create` call using the parameter `voiceBridge`.
+
+Recommended values for voice bridges are five-digits numbers starting with 7 (i.e. `[70000..79999]`).
+
+There's a particularity of the load balancer in dealing with voice bridges: it will not allow duplicated voice bridges in a single server. So if you pass a voice bridge in the `create` call and this voice bridge is already being used *in the server that was selected to hold your meeting*, the load balancer will automatically generate a unique voice bridge for your meeting and use this new number. This number is then returned in the response of the `create` call.
+
+If your voice bridge is already being used but by a meeting *in a different server*, then there's no problem, the voice bridge you informed will be used.
+
+Overall, integrations should *always* check the response of the `create` call to see if the voice bridge passed in the parameters was the one actually used to create the meeting.
 
 
 
