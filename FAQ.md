@@ -49,4 +49,4 @@ Soon we will implement the voice handling on Mconf-Mobile to work under RTMP, so
 
 ### What is the Mconf Network? Where can I find more about it?
 
-See: http://mconf.org/m/about/network
+See: http://mconf.org/about/mconf-network/
