@@ -1,6 +1,6 @@
 ## Mconf
 
-Mconf is a project that aims to create a complete and easy to use webconference system, with focus on the interaction with mobile devices and social networks.
+Mconf is a project that aims to create a complete and easy to use web conference system, with focus on the interaction with mobile devices and in the integration with existent systems.
 
 This wiki contains the **technical documentation** of Mconf. To learn more about the project, we recommend that you first read the content in our page: http://mconf.org
 
@@ -16,22 +16,22 @@ Mconf is built on top of the open source system [BigBlueButton](http://www.bigbl
 
 ## Contributors
 
-Mconf is being developed at the Federal University of Rio Grande do Sul (UFRGS), in Porto Alegre, Brazil. Currently everyone involved in the project is a member of the [PRAV](http://www.inf.ufrgs.br/prav/) research group. The project is funded mainly by [RNP](http://www.rnp.br/).
+Mconf is being developed mainly at the Federal University of Rio Grande do Sul (UFRGS), in Porto Alegre, Brazil. It is a project developed in the research group [PRAV](http://www.inf.ufrgs.br/prav/). The project is funded mainly by [RNP](http://www.rnp.br/).
 
-Check our [team page](http://mconf.org/m/about/team) to see who's currently working on the project (you can also see it on [our GitHub organization](https://github.com/mconf)).
+Check our [team page](http://mconf.org/about/team) to see who's currently working on the project (you can also see it on [our GitHub organization](https://github.com/mconf)).
 
 
 ## Mconf Webconference Network
 
-Interested in the global webconference network? See this page for more information about it: http://mconf.org/m/about/network
+Interested in the global webconference network? See this page for more information about it: http://mconf.org/about/mconf-network
 
 ## Documentation of our subprojects
 
-* [Mconf-Mobile](https://github.com/mconf/mconf-mobile/wiki): Mconf-Mobile is an Android implementation of a webconference client.
-* [Mconf-Web](https://github.com/mconf/mconf-web/wiki): Mconf-Web is the social network that provides access to webconferences..
-* [[Mconf-Live]]: Here you can learn more about Mconf-Live, Mconf's webconference application.
-* [[Scalable Infrastructure|Mconf-Scalability]]: Documentation about the solution created to scale Mconf (includes the monitoring server and the load balancer). Is also the documentation of how the [Mconf Network](http://mconf.org/m/about/network) works today.
-* [[Mconf Global Network|Mconf-Network]]: More information about the [Mconf Network](http://mconf.org/m/about/network) and how to join it.
+* [[Mconf-Live]]: Here you can learn more about Mconf-Live, Mconf's web conference application.
+* [Mconf-Web](https://github.com/mconf/mconf-web/wiki): Mconf-Web is the web portal that provides access to web conferences.
+* [Mconf-Mobile](https://github.com/mconf/bbb-air-client): Mconf-Mobile is a mobile implementation of a web conference client.
+* [[Scalable Infrastructure|Mconf-Scalability]]: Documentation about the solution created to scale Mconf (includes the monitoring server and the load balancer). Is also the documentation of how the [Mconf Network](http://mconf.org/about/mconf-network) works today.
+* [[Mconf Global Network|Mconf-Network]]: More information about the [Mconf Network](http://mconf.org/about/mconf-network) and how to join it.
 
 
 ## For editors of this wiki
