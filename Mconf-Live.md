@@ -6,6 +6,16 @@ If you don't intend to join the Mconf Network, [click here to see the steps to i
 
 ## Changelog
 
+### mconf-live0.7.1 (July 27th 2015)
+* Improved Spanish translation
+* Fixed the bug when using forceListenOnly=true, and the users were not able to share microphone
+* Better background image loading
+
+### mconf-live0.7.0 (July 19th 2015)
+* Based on [BigBlueButton 0.9.0](https://github.com/bigbluebutton/bigbluebutton/releases/tag/v0.9.0-release) ([see the release notes](http://code.google.com/p/bigbluebutton/wiki/ReleaseNotes))
+* Refactoring of the layouts module
+* Faster WebRTC connection, with auto-reconnect
+
 ### mconf-live0.6.2 (February 6th 2015)
 * Support for all new features introduced on [BigBlueButton 0.9.0 Beta](https://github.com/bigbluebutton/bigbluebutton/tree/ab9753344aaca7d77aa7c4ab1cf82068a5d4bb7b) ([see the release notes](http://code.google.com/p/bigbluebutton/wiki/ReleaseNotes))
 * Keep the support for the features that were part of the previous release
