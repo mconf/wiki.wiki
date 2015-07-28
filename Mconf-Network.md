@@ -146,7 +146,7 @@ sudo mv client.rb /etc/chef/
  
 cat > first_run.json << EOF
 {
-"run_list": [ "role[mconf-server]" ]
+"run_list": [ "role[chef-server-child]" ]
 }
 EOF
 
