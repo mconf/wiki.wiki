@@ -1,6 +1,6 @@
-This API is built on top of the API of **BigBlueButton 0.9**, therefore it supports everything from this version of BigBlueButton.
+Mconf-Live is a software based on BigBlueButton, which makes its API very similar to (and compatible with) BigBlueButton's API. The current version of the API is built on top of the API of **BigBlueButton 0.9**, therefore it supports everything from this version of BigBlueButton. You can find more about BigBlueButton's API in [this page](http://docs.bigbluebutton.org/dev/api.html).
 
-The latest version of Mconf-Live implements a few changes in [BigBlueButton's standard API](http://docs.bigbluebutton.org/dev/api.html). These changes are described below.
+However, there are a few changes made on Mconf-Live's API over BigBlueButton's API. These changes are described below.
 
 ## create
 
