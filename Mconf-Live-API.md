@@ -185,13 +185,13 @@ http://yourserver.com/bigbluebutton/api/getRecordings?meta_presenter=joe&meta_ca
 
 ## getStats
 
-What changed: New API call that returns basic stats about the meetings held in the server. The stats are only generated for meetings that were created with record=true (see [this page](https://code.google.com/p/bigbluebutton/wiki/API#Create_Meeting)).
+What changed: New API call that returns basic stats about the meetings held in the server.
 
 Parameters:
 
 | Param Name | Required / Optional | Type | Description |
 |:----------:|:-------------------:|:----:|:------------|
-| `meetingID` | Optional | String | A meeting ID for get the stats. It can be a set of meetingIDs separate by commas. If the meeting ID is not specified, it will get ALL the stored stats. The semantics for this parameters is the same as in the getRecordings call (see [this page](https://code.google.com/p/bigbluebutton/wiki/API#getRecordings)).|
+| `meetingID` | Optional | String | A meeting ID for get the stats. It can be a set of meetingIDs separate by commas. If the meeting ID is not specified, it will get **all** the stored stats. The semantics for this parameters is the same as in the `getRecordings` call (see [this page](https://code.google.com/p/bigbluebutton/wiki/API#getRecordings)).|
 
 Example Requests:
 
