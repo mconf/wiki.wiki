@@ -88,7 +88,7 @@ If you don't intend to join the Mconf Network, [click here to see the steps to i
 ### mconf-live0.3beta1 to mconf-live0.3beta4
 * Source code: https://github.com/mconf/bigbluebutton/tree/mconf-live0.3
 * Based on BigBlueButton 0.8
-* New kind of participant that only receives audio and video but doesn't transmit anything until he wants to (details in [this blog post](http://mconf.org/m/posts/2013/01/11/mconf-live-0-3/))
+* New kind of participant that only receives audio and video but doesn't transmit anything until he wants to (details in [this blog post](http://mconf.org/posts/2013/01/11/mconf-live-0-3/))
 * Preliminary version of the network monitor, that indicates to the user how much bandwidth the webconference is consuming and the latency between the user and the server
 * Moderadors and viewers have the ability to select the camera resolution they want to broadcast (only available for moderators on previous versions)
 * Ability to share more than one camera at the same time

@@ -1,4 +1,4 @@
-This document contains a documentation of the infrastructure used for scaling Mconf. It is also a documentation of how the Mconf Network (see more about it at http://mconf.org/m/about/network) works today.
+This document contains a documentation of the infrastructure used for scaling Mconf. It is also a documentation of how the Mconf Network (see more about it at http://mconf.org/about/mconf-network) works today.
 
 # Methodology
 
@@ -71,7 +71,7 @@ The Monitoring Server was integrated with a [RRDtool database](http://oss.oetike
 
 ![Example of an RRD chart in Nagios (2)](https://lh3.googleusercontent.com/-f2Tlscq25VA/UKueb194xVI/AAAAAAAAAv8/3GRIrdeXepc/s689/rdd-2.png "Example of an RRD chart in Nagios (2)")
 
-This provides us historical data for every single metric being monitored and for every server. We can, for instance, see the number of meetings and users in the past year, see the CPU usage of a server in the past month, or the bandwidth usage of all servers in the past week. 
+This provides us historical data for every single metric being monitored and for every server. We can, for instance, see the number of meetings and users in the past year, see the CPU usage of a server in the past month, or the bandwidth usage of all servers in the past week.
 
 #### Source Code
 
