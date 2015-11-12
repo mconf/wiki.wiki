@@ -136,6 +136,31 @@ Overall, integrations should *always* check the response of the `create` call to
 
 
 
+## Get Recordings
+
+What changed: Parameters were added to the API call.
+
+#### Base URL
+
+`/bigbluebutton/api/getRecordings`
+
+Parameters:
+
+| Change | Param Name | When Returned | Type | Description |
+|:------:|:----------:|:-------------:|:----:|:------------|
+| Added | `meta` | Optional | String | You can pass one or more metadata values to filter the recordings returned. If multiple metadata values are passed, will only return recordings that match *all* of them. The format of these parameters is the same as the metadata passed to the `create` call. For more information see [this page](https://code.google.com/p/bigbluebutton/wiki/API#Create_Meeting) |
+
+Note: If multiple filtering parameters are used in conjunction (e.g. `meta_` and `meetingID`), only recordings that match *all* of the parameters passed will be returned.
+
+Example Requests:
+
+```bash
+http://yourserver.com/bigbluebutton/api/getRecordings?meta_presenter=joe&meta_category=education&checksum=1234
+```
+
+
+
+
 
 ## Get Servers
 
