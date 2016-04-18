@@ -1,8 +1,10 @@
-Mconf-Live is an open source webconference system based on [BigBlueButton](http://bigbluebutton.org). It is part of the Mconf project, which includes a web portal with social network characteristcs, a mobile client and a Global Webconference Network with load balancing, real-time monitoring and usage reports.
+Mconf-Live is an open source web conference system based on [BigBlueButton](http://bigbluebutton.org). It is part of the Mconf project, which includes a web portal with social network characteristics, a mobile client and a Global Webconference Network with load balancing, real-time monitoring and usage reports.
 
-To read how to install Mconf-Live and join the Global Network, see the [[Mconf Global Network wiki page|Mconf-Network]].
+## Installation
 
-If you don't intend to join the Mconf Network, [click here to see the steps to install a standalone server](https://github.com/mconf/chef-recipes/wiki/Installing-Mconf-Live-standalone).
+* In a standalone server (similar to how BigBlueButton is usually installed), use the instructions provided in [this repository](https://github.com/mconf-cookbooks/mconf-live-solo).
+* To install and join the Mconf Network, see [[this guide|Mconf-Network]].
+
 
 ## Changelog
 
