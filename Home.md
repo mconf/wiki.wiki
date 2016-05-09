@@ -4,13 +4,13 @@ Mconf is a project that aims to create a complete and easy to use web conference
 
 This wiki contains the **technical documentation** of Mconf. To learn more about the project, we recommend that you first read the content in our page: http://mconf.org
 
-The source code for all projects that compose Mconf can be found at [our **GitHub** page](https://github.com/mconf/).
+The source code for all projects that compose Mconf can be found at [our GitHub page](https://github.com/mconf/).
 
-Bugs and tasks are managed in [our **Redmine** server](http://dev.mconf.org/redmine).
+Bugs and tasks are also tracked on GitHub, in their respective projects. Issues on Mconf-Live, for example, are listed on [Mconf-Live's issue page on GitHub](https://github.com/mconf/bigbluebutton/issues).
 
 * For feedbacks, suggestions and troubleshooting (or anything else you need), see our FAQ ([[FAQ]]) or contact us at our developer's mailing list: `mconf-dev@googlegroups.com`
-* Found a bug or want to suggest a new feature? Go to [our Redmine server](http://dev.mconf.org/redmine) and add a new issue.
-* Want to collaborate? Fork [some of our repositories at GitHub](https://github.com/mconf) and send a pull request!
+* Found a bug or want to suggest a new feature? Go to [our institution on GitHub](https://github.com/mconf), find the project you're looking for and add a new issue.
+* Want to collaborate? Fork [some of our repositories on GitHub](https://github.com/mconf) and send a pull request!
 
 Mconf is built on top of the open source system [BigBlueButton](http://www.bigbluebutton.org).
 
