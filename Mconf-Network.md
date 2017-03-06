@@ -135,11 +135,8 @@ then
 fi
 
 sudo apt-get update
-sudo apt-get -y install ruby1.9.3 build-essential ntp
-sudo gem install net-ssh --version '= 2.9.2' --no-ri --no-rdoc
-sudo gem install net-ssh-gateway --version '= 1.2.0' --no-ri --no-rdoc
-sudo gem install rack --version '= 1.6.4' --no-ri --no-rdoc
-sudo gem install chef --version '= 11.18.6' --no-ri --no-rdoc
+wget https://packages.chef.io/files/stable/chef/11.18.12/ubuntu/14.04/chef_11.18.12-1_amd64.deb
+sudo dpkg -i chef_11.18.12-1_amd64.deb
 
 cat > client.rb << EOF
 chef_server_url "https://mconf-chef.nuvem.ufrgs.br:443"
